@@ -1,0 +1,930 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3b6e8c">
+<meta name="description" content="2027년 1월 삿포로·노보리베츠·오타루·비에이 3박 4일 여행 안내">
+<title>SAPPORO TRIP · 01.15–01.18</title>
+<!-- 추후 앱 아이콘 이미지 경로를 직접 교체하세요 -->
+<link rel="apple-touch-icon" sizes="180x180" href="./icon.png">
+<link rel="icon" type="image/png" href="./icon.png">
+<style>
+:root{--green:#3b6e8c;--green2:#5e8ea8;--pale:#e6f0f5;--pale2:#f2f7fa;--ink:#1f313d;--muted:#677985;--line:#dce6ec;--cream:#fafcfd;--white:#fff;--shadow:0 8px 24px rgba(31,49,61,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:16px;line-height:1.55}button,a,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:760px;margin:0 auto;padding:0 16px 104px}.hero{padding:24px 0 14px}.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--green);font-weight:800}.hero h1{font-size:28px;line-height:1.2;margin:7px 0 6px;letter-spacing:-.04em}.hero p{margin:0;color:var(--muted);font-size:14px}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px}.pill{background:var(--pale);color:var(--green);padding:6px 11px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+
+.jp-sub{display:block;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.01em;margin-top:2px;line-height:1.3}
+.jp-inline{font-size:11px;font-weight:500;color:var(--muted);margin-left:4px}
+
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:22px 0 11px;gap:8px}.section-head h2{font-size:19px;margin:0;letter-spacing:-.03em}.section-head p{font-size:12px;color:var(--muted);margin:0}
+.poster-shell{position:relative}.poster{border-radius:22px;overflow:hidden;background:linear-gradient(140deg,#e3eff5,#f6f4ec);min-height:210px;padding:19px 19px 38px;position:relative;box-shadow:var(--shadow);border:1px solid #d9e6ed;touch-action:pan-y;cursor:grab}.poster:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-45px;top:-48px;background:rgba(255,255,255,.5)}.poster-top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center}.poster-day{font-size:12px;font-weight:900;color:var(--green);letter-spacing:.12em}.poster-date{font-size:13px;color:var(--muted);font-weight:700}.poster h3{position:relative;z-index:1;font-size:23px;line-height:1.25;letter-spacing:-.04em;margin:17px 0 7px;max-width:88%}.poster-desc{position:relative;z-index:1;color:#546a78;font-size:13.5px;margin:0;max-width:88%}.poster-chips{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}.poster-chip{font-size:12px;border:1px solid rgba(59,110,140,.2);background:rgba(255,255,255,.72);padding:5px 9px;border-radius:999px;color:#395f75}
+
+.dots{position:absolute;left:50%;bottom:13px;transform:translateX(-50%);z-index:2;display:flex;gap:6px;align-items:center}
+.dot{width:7px;height:7px;border-radius:20px;background:rgba(59,110,140,.25)}
+.dot.active{width:21px;background:var(--green)}
+.poster-actions{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-top:11px}
+.arrow-group{grid-column:2;display:flex;gap:8px;justify-self:center;align-items:center}
+.circle-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--green);font-size:20px;display:inline-flex;align-items:center;justify-content:center;padding:0;line-height:1}
+.poster-open{grid-column:3;border:0;background:var(--green);color:#fff;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:800;justify-self:end;white-space:nowrap}
+
+.navtabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;position:sticky;top:0;z-index:20;padding:10px 0;background:rgba(250,252,253,.94);backdrop-filter:blur(12px)}.navtabs button{border:1px solid var(--line);border-radius:12px;padding:10px 2px;background:#fff;color:var(--muted);font-size:11.5px;font-weight:800;white-space:nowrap}.navtabs button.active{background:var(--green);border-color:var(--green);color:#fff}
+.panel{display:none}.panel.active{display:block}
+.day-switch{display:flex;gap:7px;overflow:auto;padding:2px 0 12px}.day-switch button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:800;white-space:nowrap}.day-switch button.active{background:var(--pale);border-color:#c2d7e3;color:var(--green)}
+.day-banner{background:var(--pale2);border:1px solid var(--line);padding:16px;border-radius:17px;margin:5px 0 14px}.day-banner h2{margin:0;font-size:19px;letter-spacing:-.04em}.day-banner p{margin:4px 0 0;color:var(--muted);font-size:13px}
+
+/* 타임라인 & 순서 조절 버튼 */
+.timeline{position:relative;margin:12px 0 0 6px;padding-left:20px;border-left:2px solid #d5e3eb}
+.event{position:relative;padding:0 0 18px 9px}
+.event:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--green2);left:-26px;top:7px;border:3px solid var(--cream);box-shadow:0 0 0 1px #c3d6e0}
+.event-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.event-title-box{flex:1;min-width:0}
+.event time{font-size:12px;color:var(--green);font-weight:900;letter-spacing:.02em;display:block}
+.event h3{font-size:16px;margin:2px 0 2px;letter-spacing:-.02em}
+.event p{font-size:13px;color:var(--muted);margin:5px 0 7px;word-break:keep-all}
+.order-btns{display:flex;gap:4px;flex:0 0 auto;margin-top:2px}
+.order-btn{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--green);font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.order-btn:disabled{opacity:.3;cursor:default}
+.order-btn:not(:disabled):active{background:var(--pale)}
+
+.place-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.mini-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid #d4e2ea;background:#fff;color:var(--green);padding:8px 12px;border-radius:10px;font-size:12px;font-weight:800}.mini-btn.primary{background:var(--green);color:#fff;border-color:var(--green)}
+.note{background:#fff8e9;border:1px solid #f0e5c9;border-radius:13px;padding:12px 13px;color:#756343;font-size:13px;margin:12px 0;line-height:1.5}
+.empty-box{background:#fff;border:1px dashed #c7d8e2;border-radius:16px;padding:24px 16px;text-align:center;color:var(--muted);font-size:14px}
+
+/* 홈 화면 핵심 정보 카드 */
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.info-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;box-shadow:var(--shadow);min-width:0}
+.info-card .ico{font-size:19px;line-height:1}
+.info-card h3{font-size:14px;margin:7px 0 2px;letter-spacing:-.02em}
+.info-card p{font-size:12px;color:var(--muted);margin:5px 0 0;line-height:1.45;word-break:keep-all}
+.info-card strong{color:var(--green);font-weight:800}
+
+/* 코스 선택 매트릭스 테이블 */
+.picker-toolbar{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tool-btn{border:1px solid var(--line);background:#fff;color:var(--green);border-radius:10px;padding:8px 11px;font-size:12px;font-weight:800;white-space:nowrap}
+.tool-btn.primary{background:var(--green);color:#fff;border-color:var(--green)}
+.tool-btn.accent{background:#eef6fa;border-color:#b8d4e3;color:#275670}
+.cat-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:14px;box-shadow:var(--shadow)}
+.cat-head{background:var(--pale2);padding:11px 14px;font-size:14px;font-weight:900;color:var(--green);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.cat-head span{font-size:11.5px;font-weight:700;color:var(--muted)}
+.matrix-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.matrix-table th{font-size:11.5px;color:var(--muted);font-weight:800;padding:8px 2px;border-bottom:1px solid var(--line);background:#fcfdfe}
+.matrix-table th:first-child{text-align:left;padding-left:12px;width:auto}
+.matrix-table th.day-col{width:46px;text-align:center}
+.matrix-table td{padding:10px 2px;border-bottom:1px solid #f1f5f8;vertical-align:middle}
+.matrix-table tr:last-child td{border-bottom:0}
+.matrix-table td:first-child{padding-left:12px;padding-right:6px}
+.place-name{font-size:13.5px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.area-tag{font-size:10.5px;font-weight:700;color:var(--green);background:var(--pale);padding:2px 6px;border-radius:6px}
+.custom-tag{font-size:10px;font-weight:800;color:#8c5a18;background:#fff2db;padding:2px 6px;border-radius:6px}
+.del-btn{border:1px solid #f0cfd0;background:#fff6f6;color:#c94a4a;font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:6px;margin-left:2px}
+.place-sub{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.35;word-break:keep-all}
+.chk-cell{text-align:center}
+.chk-wrap{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;cursor:pointer}
+.chk-wrap input{width:19px;height:19px;accent-color:var(--green);cursor:pointer;margin:0}
+
+/* 동선 지도 */
+#map{border-radius:18px;border:1px solid var(--line);overflow:hidden;background:#e1eff5;box-shadow:var(--shadow)}
+.route-svg{width:100%;height:auto;display:block}
+.map-tools{display:flex;gap:7px;overflow:auto;padding:2px 0 12px}
+.map-tools button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:800;white-space:nowrap}
+.map-tools button.active{background:var(--pale);border-color:#c2d7e3;color:var(--green)}
+.map-list{display:grid;gap:10px;margin-top:12px}
+.map-place{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;box-shadow:var(--shadow)}
+.map-place-head{display:flex;align-items:flex-start;gap:10px}
+.num{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--green);color:#fff;font-size:12px;font-weight:900;flex:0 0 auto;margin-top:1px}
+.map-place-info{flex:1;min-width:0}
+.map-place-info b{display:block;font-size:14px;color:var(--ink)}
+.map-place-info small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.map-place .place-actions{margin-top:10px;padding-left:38px}
+
+/* 추가 안내 */
+.guide-section{margin:16px 0}.guide-section h3{font-size:16px;margin:0 0 9px}
+.guide-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:10px}
+.guide-card h4{font-size:15px;margin:0 0 9px}.kv{display:grid;grid-template-columns:96px 1fr;gap:7px;font-size:13px;padding:6px 0;border-bottom:1px solid #f0f4f7}.kv:last-child{border:0}.kv span:first-child{color:var(--muted)}.kv b{font-weight:700}
+.big-time{background:var(--pale);color:var(--green);font-size:13.5px;line-height:1.45;font-weight:800;border-radius:10px;padding:8px 11px;display:inline-block;margin-bottom:8px;word-break:keep-all}
+
+/* 장소 추가 모달 */
+.modal-backdrop{position:fixed;inset:0;background:rgba(19,34,44,.52);z-index:60;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}
+.modal-backdrop.open{display:flex}
+.modal-card{background:#fff;width:100%;max-width:420px;border-radius:20px;padding:20px;box-shadow:0 16px 40px rgba(0,0,0,.2);animation:pop .18s ease-out}
+@keyframes pop{from{transform:scale(.95);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.modal-head h3{margin:0;font-size:18px;letter-spacing:-.03em}
+.modal-close{border:0;background:var(--pale2);color:var(--muted);width:32px;height:32px;border-radius:50%;font-size:18px;display:grid;place-items:center}
+.form-group{margin-bottom:12px}
+.form-group label{display:block;font-size:12.5px;font-weight:800;color:var(--ink);margin-bottom:5px}
+.form-group input,.form-group select{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:14px;background:#fcfdfe;color:var(--ink)}
+.form-group input:focus,.form-group select:focus{outline:none;border-color:var(--green);background:#fff}
+.form-hint{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.4}
+.modal-actions{display:flex;gap:8px;margin-top:16px}
+.modal-actions button{flex:1;padding:11px;border-radius:12px;font-size:14px;font-weight:800;border:1px solid var(--line);background:#fff;color:var(--muted)}
+.modal-actions button.submit{background:var(--green);border-color:var(--green);color:#fff}
+
+/* 하단 네비게이션 */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(255,255,255,.95);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;backdrop-filter:blur(12px)}.bottom-inner{width:100%;max-width:720px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.bottom-inner button{border:0;background:transparent;color:var(--muted);font-size:10.5px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.bottom-inner button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}.bottom-inner button.active{color:var(--green);font-weight:900}
+
+.footer{text-align:center;color:#8fa0ab;font-size:11px;padding:24px 0 4px}
+@media(max-width:390px){
+  .wrap{padding-left:12px;padding-right:12px}
+  .hero h1{font-size:25px}
+  .navtabs button{font-size:11px}
+  .circle-btn{width:35px;height:35px;font-size:18px}
+  .poster-open{padding:8px 10px;font-size:12px}
+  .matrix-table th.day-col{width:41px}
+  .map-place .place-actions{padding-left:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+ <div class="topline"><div class="eyebrow">SAPPORO · HOKKAIDO TRIP</div><span class="pill">2027.01.15 — 01.18</span></div>
+ <h1>겨울 삿포로 3박 4일</h1>
+ <p>노보리베츠 온천 · 오타루 · 시로이 코이비토 · 비에이</p>
+</header>
+
+<div class="section-head"><h2>여행 일정 한눈에 보기</h2><p>코스 선택 탭에서 자유롭게 변경</p></div>
+<div class="poster-shell">
+ <div class="poster" id="poster">
+  <div class="poster-top"><span class="poster-day" id="posterDay">DAY 01</span><span class="poster-date" id="posterDate">1월 15일 · 금요일</span></div>
+  <h3 id="posterTitle">1일차 일정</h3>
+  <p class="poster-desc" id="posterDesc">선택한 장소를 순서대로 확인하세요</p>
+  <div class="poster-chips" id="posterChips"></div>
+  <div class="dots" id="dots"></div>
+ </div>
+ <div class="poster-actions">
+  <div class="arrow-group"><button class="circle-btn" id="prev" aria-label="이전 일정">‹</button><button class="circle-btn" id="next" aria-label="다음 일정">›</button></div>
+  <button class="poster-open" id="openDay">일정 자세히 보기</button>
+ </div>
+</div>
+
+<nav class="navtabs" aria-label="주요 메뉴">
+ <button class="active" data-panel="home">홈</button>
+ <button data-panel="picker">코스 선택</button>
+ <button data-panel="schedule">일정</button>
+ <button data-panel="mapPanel">지도</button>
+ <button data-panel="guide">추가 안내</button>
+</nav>
+
+<!-- 1. 홈 탭 -->
+<section class="panel active" id="home">
+ <div class="section-head"><h2>여행 핵심 정보</h2><p>현위치 기준 구글맵 대중교통 안내</p></div>
+ <div class="info-grid">
+  <div class="info-card">
+   <div class="ico">🚆</div>
+   <h3>이동 수단</h3>
+   <p><strong>도난버스 · JR · 지하철</strong><br>공항·노보리베츠·오타루 이동<br>구글맵 대중교통 길찾기 연동</p>
+  </div>
+  <div class="info-card">
+   <div class="ico">🍛</div>
+   <h3>핵심 미식</h3>
+   <p><strong>라면도장 · 수프카레</strong><br>신치토세 공항 &amp; SAMURAI 니시노점<br>스스키노 저녁 코스 예정</p>
+  </div>
+  <div class="info-card">
+   <div class="ico">♨️</div>
+   <h3>숙소 라인업</h3>
+   <p><strong>타키모토칸 (1/15)</strong><br><strong>호텔 포르자 (1/16~1/18)</strong><br>일정별 짐보관·체크인 반영</p>
+  </div>
+  <div class="info-card">
+   <div class="ico">➕</div>
+   <h3>나만의 장소 추가</h3>
+   <p><strong>장소명만 입력하면 자동 연결</strong><br>지도 핀 · 대중교통 길찾기 생성<br>[코스 선택] 탭에서 바로 등록</p>
+  </div>
+ </div>
+ <div class="note"><strong>[코스 선택]</strong> 탭에서 1~4일차 일정을 체크하거나 <strong>[+ 장소 직접 추가]</strong>로 새 장소를 넣으면 <strong>[일정]</strong>과 <strong>[지도]</strong>에 바로 반영됩니다. 길찾기는 모두 <strong>현위치 → 목적지 대중교통</strong> 기준으로 열립니다.</div>
+ <div class="section-head"><h2>선택된 일정 미리보기</h2><p id="todayLabel">DAY 01 · 1월 15일 · 금요일</p></div>
+ <div id="todaySummary" class="guide-card"></div>
+</section>
+
+<!-- 2. 코스 선택 탭 -->
+<section class="panel" id="picker">
+ <div class="section-head"><h2>가고 싶은 코스 선택</h2><p>직접 장소 추가 및 1~4일차 선택</p></div>
+ <div class="picker-toolbar">
+  <button type="button" class="tool-btn primary" onclick="openAddModal()">+ 장소 직접 추가</button>
+  <div style="display:flex;gap:5px;flex-wrap:wrap">
+   <button type="button" class="tool-btn accent" onclick="shareSelection()">카톡 공유(복사)</button>
+   <button type="button" class="tool-btn" onclick="resetPreset()">노션 기본값</button>
+   <button type="button" class="tool-btn" onclick="clearAll()">전체 해제</button>
+  </div>
+ </div>
+ <div id="pickerContainer"></div>
+ <div class="note">방문 순서를 바꾸고 싶다면 <strong>[일정]</strong> 탭에서 각 장소 오른쪽의 <strong>▲ / ▼</strong> 버튼을 눌러 순서를 조절해 주세요.</div>
+</section>
+
+<!-- 3. 일정 탭 -->
+<section class="panel" id="schedule">
+ <div class="section-head"><h2>날짜별 상세 일정</h2><p>▲▼ 버튼으로 방문 순서 변경 가능</p></div>
+ <div class="day-switch" id="daySwitch"></div>
+ <div id="dayContent"></div>
+</section>
+
+<!-- 4. 지도 탭 -->
+<section class="panel" id="mapPanel">
+ <div class="section-head"><h2>날짜별 이동 지도</h2><p>일러스트 동선과 구글맵 대중교통</p></div>
+ <div class="map-tools" id="mapDays"></div>
+ <div id="map"></div>
+ <div class="note">선택한 순서대로 번호가 매겨지며 일러스트 지도 위에 위치 비율로 핀이 표시됩니다.<br>이동일(1/16)에는 지도 상단 스위치로 <strong>전체 이동</strong>과 <strong>오타루·시내 상세</strong>를 전환해 보세요.</div>
+ <div class="map-list" id="mapList"></div>
+</section>
+
+<!-- 5. 추가 안내 탭 -->
+<section class="panel" id="guide">
+ <div class="section-head"><h2>추가 안내사항</h2><p>숙소 · 통화/결제 · 이동 팁</p></div>
+
+ <div class="guide-section">
+  <h3>🏨 숙소 안내</h3>
+  <div class="guide-card">
+   <h4>타키모토칸 <span class="jp-inline">第一滝本館</span></h4>
+   <div class="big-time">1/15(금) 짐보관(14:30) · 체크인(16:30) → 1/16(토) 조식·체크아웃(08:00~09:00)</div>
+   <div class="kv"><span>지역</span><b>노보리베츠 온천 (지옥계곡 인접) <span class="jp-sub">北海道登別市登別温泉町55</span></b></div>
+   <div class="kv"><span>주요 동선</span><b>도난버스 하차 후 짐보관 → 지옥계곡·오유누마 연못 산책 → 온천·체크인</b></div>
+   <div class="place-actions" style="margin-top:10px">
+    <a class="mini-btn primary" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=%E7%AC%AC%E4%B8%80%E6%BB%9D%E6%9C%AC%E9%A4%A8%20%E7%99%BB%E5%88%A5&travelmode=transit">구글맵 대중교통 길찾기</a>
+   </div>
+  </div>
+
+  <div class="guide-card">
+   <h4>호텔 포르자 <span class="jp-inline">ホテルフォルツァ札幌駅前</span></h4>
+   <div class="big-time">1/16(토) 짐보관(11:00) · 체크인(21:00) → 1/18(월) 체크아웃(08:00)</div>
+   <div class="kv"><span>거점</span><b>삿포로역 인근 (2일차·3일차·4일차 거점) <span class="jp-sub">北海道札幌市中央区北五条西2-9-5</span></b></div>
+   <div class="kv"><span>주요 동선</span><b>오타루·시로이 코이비토 파크·니시노 수프카레 일정 후 복귀, 3일차 비에이 투어 거점, 4일차 JR 공항 이동</b></div>
+   <div class="place-actions" style="margin-top:10px">
+    <a class="mini-btn primary" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=%E3%83%9B%E3%83%86%E3%83%AB%E3%83%95%E3%82%A9%E3%83%AB%E3%83%84%E3%82%A1%E6%9C%AD%E5%B9%8C%E9%A7%85%E5%89%8D&travelmode=transit">구글맵 대중교통 길찾기</a>
+   </div>
+  </div>
+ </div>
+
+ <div class="guide-section">
+  <h3>💴 통화 및 결제 안내</h3>
+  <div class="guide-card">
+   <h4>일본 엔화(JPY) &amp; 카드 활용</h4>
+   <div class="kv"><span>사용 통화</span><b>일본 엔화 (JPY, ¥)</b></div>
+   <div class="kv"><span>현금 준비</span><b>오타루 거리 간식·소규모 상점, 코인락커·온천 부대비용 대비 소액 지폐·동전 준비 권장</b></div>
+   <div class="kv"><span>카드·교통</span><b>트래블카드(엔화 충전·해외결제) 및 IC카드(Kitaca·Suica·PASMO 등) 병행 활용 시 JR·지하철·편의점·식당 이용 편리</b></div>
+  </div>
+ </div>
+
+ <div class="guide-section">
+  <h3>💡 일정별 체크 팁</h3>
+  <div class="guide-card">
+   <h4>노보리베츠 · 오타루 · 비에이 · 공항</h4>
+   <div class="kv"><span>1/15 이동</span><b>인천 T1 → 신치토세 T1 도착 후 짐보관·라면도장 점심, 13:20 도난버스 탑승 시간 엄수</b></div>
+   <div class="kv"><span>1/16 동선</span><b>오전 삿포로역 짐보관 후 오타루 이동, 저녁 시로이 코이비토 파크 → 니시노점 수프카레 → 삿포로역 복귀</b></div>
+   <div class="kv"><span>1/17 비에이</span><b>삿포로역 출발 투어 업체 확정 및 집합 시간 확인, 종료 후 스스키노 저녁 식사 동선 체크</b></div>
+   <div class="kv"><span>1/18 귀국</span><b>08:15 삿포로역 → 신치토세공항역(JR 쾌속 에어포트), 11:20 출발편 기준 공항 이동 여유 확보</b></div>
+  </div>
+ </div>
+</section>
+
+<div class="footer">SAPPORO TRIP · 2027.01.15–01.18<br>안전하고 즐거운 삿포로 여행 되세요 ❄️</div>
+</div>
+
+<!-- 장소 직접 추가 모달 -->
+<div class="modal-backdrop" id="addModal" onclick="if(event.target===this)closeAddModal()">
+ <div class="modal-card">
+  <div class="modal-head">
+   <h3>나만의 장소 직접 추가</h3>
+   <button type="button" class="modal-close" onclick="closeAddModal()" aria-label="닫기">×</button>
+  </div>
+  <form id="addPlaceForm" onsubmit="submitCustomPlace(event)">
+   <div class="form-group">
+    <label for="inName">장소명 (한국어) *</label>
+    <input id="inName" type="text" placeholder="예: 스스키노 징기스칸, 오타루 르타오" required>
+   </div>
+   <div class="form-group">
+    <label for="inJp">일본어 표기 (선택)</label>
+    <input id="inJp" type="text" placeholder="예: ルタオ本店 / すすきの">
+    <div class="form-hint">입력하면 한국어 제목 아래 작은 글씨로 함께 표시되고 구글맵 검색 정확도가 높아집니다.</div>
+   </div>
+   <div class="form-group">
+    <label for="inCat">카테고리 *</label>
+    <select id="inCat">
+     <option value="이동 · 공항">이동 · 공항</option>
+     <option value="숙소">숙소</option>
+     <option value="맛집">맛집</option>
+     <option value="관광 · 체험">관광 · 체험</option>
+    </select>
+   </div>
+   <div class="form-group">
+    <label for="inArea">권역</label>
+    <select id="inArea">
+     <option value="삿포로">삿포로 시내</option>
+     <option value="노보리베츠">노보리베츠</option>
+     <option value="오타루">오타루</option>
+     <option value="비에이">비에이</option>
+     <option value="신치토세공항">신치토세공항</option>
+    </select>
+   </div>
+   <div class="form-group">
+    <label for="inDesc">한 줄 메모 (선택)</label>
+    <input id="inDesc" type="text" placeholder="예: 저녁 식사, 기념품 쇼핑, 짐보관 등">
+   </div>
+   <div class="modal-actions">
+    <button type="button" onclick="closeAddModal()">취소</button>
+    <button type="submit" class="submit">추가하기</button>
+   </div>
+  </form>
+ </div>
+</div>
+
+<div class="bottom-nav"><div class="bottom-inner">
+ <button class="active" data-panel="home" aria-label="홈">
+  <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>
+  <span>홈</span>
+ </button>
+ <button data-panel="picker" aria-label="코스 선택">
+  <svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M8 10l2.2 2.2L15.5 7.5"/><line x1="8" y1="16" x2="16" y2="16"/></svg>
+  <span>코스 선택</span>
+ </button>
+ <button data-panel="schedule" aria-label="일정">
+  <svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><path d="M8 2.8v3.4M16 2.8v3.4M3.5 9.5h17"/></svg>
+  <span>일정</span>
+ </button>
+ <button data-panel="mapPanel" aria-label="지도">
+  <svg viewBox="0 0 24 24"><polygon points="3 6 9 3.5 15 6 21 3.5 21 18 15 20.5 9 18 3 20.5"/><line x1="9" y1="3.5" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="20.5"/></svg>
+  <span>지도</span>
+ </button>
+ <button data-panel="guide" aria-label="안내">
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="8" r="0.6" fill="currentColor"/></svg>
+  <span>안내</span>
+ </button>
+</div></div>
+
+<script>
+const BASE_PLACES = {
+  // 이동 · 공항
+  home_to_icn:   {cat:"이동 · 공항", area:"신치토세공항", name:"집 → 인천공항 출발", jp:"仁川国際空港", time:"05:00~05:30", desc:"집에서 인천공항 이동", lat:37.4602, lng:126.4407, query:"인천국제공항"},
+  icn_t2:        {cat:"이동 · 공항", area:"신치토세공항", name:"인천공항 Terminal 2", jp:"仁川国際空港 第2ターミナル", time:"05:00~07:30", desc:"공항 이동 및 출발 준비", lat:37.4692, lng:126.4328, query:"인천국제공항 제2여객터미널"},
+  flight_to_cts: {cat:"이동 · 공항", area:"신치토세공항", name:"항공 이동 (ICN T1 → CTS T1)", jp:"新千歳空港 国際線ターミナル", time:"07:40~10:20", desc:"인천 T1 출발 → 신치토세 T1 도착", lat:42.7902, lng:141.6815, query:"新千歳空港 国際線ターミナル"},
+  cts_arrival:   {cat:"이동 · 공항", area:"신치토세공항", name:"신치토세 공항 도착", jp:"新千歳空港", time:"10:30~11:00", desc:"입국 수속 및 공항 이동", lat:42.7875, lng:141.6850, query:"新千歳空港"},
+  cts_bag_dom:   {cat:"이동 · 공항", area:"신치토세공항", name:"짐보관 및 국내선 이동", jp:"新千歳空港 国内線ターミナル", time:"11:00~11:30", desc:"수하물 보관 및 국내선 구역 이동", lat:42.7852, lng:141.6878, query:"新千歳空港 国内線ターミナル"},
+  donan_bus:     {cat:"이동 · 공항", area:"노보리베츠", name:"신치토세 공항 → 노보리베츠 (도난버스)", jp:"道南バス 登別温泉", time:"13:20~14:30", desc:"도난버스 탑승 및 노보리베츠 온천 이동", lat:42.4952, lng:141.1456, query:"登別温泉バスターミナル"},
+  nobori_to_spr: {cat:"이동 · 공항", area:"삿포로", name:"노보리베츠 온천 → 삿포로역 이동", jp:"札幌駅", time:"09:00~11:00", desc:"노보리베츠에서 삿포로역 이동", lat:43.0686, lng:141.3508, query:"札幌駅"},
+  spr_bag_forza: {cat:"이동 · 공항", area:"삿포로", name:"삿포로역 짐보관 <호텔 포르자>", jp:"ホテルフォルツァ札幌駅前", time:"11:00~11:30", desc:"호텔 포르자 체크인 전 짐보관", lat:43.0663, lng:141.3532, query:"ホテルフォルツァ札幌駅前"},
+  spr_to_otaru:  {cat:"이동 · 공항", area:"오타루", name:"삿포로역 → 오타루역 이동", jp:"小樽駅", time:"11:30~12:10", desc:"JR 등으로 오타루역 이동", lat:43.1976, lng:140.9937, query:"小樽駅"},
+  otaru_to_park: {cat:"이동 · 공항", area:"삿포로", name:"오타루 → 시로이 코이비토 파크 이동", jp:"白い恋人パーク", time:"16:00~17:30", desc:"오타루에서 시로이 코이비토 파크로 이동", lat:43.0887, lng:141.2704, query:"白い恋人パーク"},
+  park_to_curry: {cat:"이동 · 공항", area:"삿포로", name:"파크 → Rojiura Curry SAMURAI. 니시노점 이동", jp:"Rojiura Curry SAMURAI. 西野店", time:"19:00~19:30", desc:"시로이 코이비토 파크에서 니시노점으로 이동", lat:43.0762, lng:141.2814, query:"Rojiura Curry SAMURAI. 西野店"},
+  miyano_to_spr: {cat:"이동 · 공항", area:"삿포로", name:"미야노사와 → 삿포로역 이동", jp:"宮の沢駅 → 札幌駅", time:"20:30~21:00", desc:"미야노사와 방면에서 삿포로역 이동", lat:43.0686, lng:141.3508, query:"札幌駅"},
+  biei_tour:     {cat:"이동 · 공항", area:"비에이", name:"비에이 투어 (삿포로역 출발 예정)", jp:"美瑛町", time:"주간 일정", desc:"업체 미정(삿포로역 출발 업체 고려 중)", lat:43.5911, lng:142.4631, query:"美瑛町"},
+  susukino_din:  {cat:"이동 · 공항", area:"삿포로", name:"스스키노 하차 및 저녁식사 · 호텔 복귀", jp:"すすきの", time:"투어 종료 후", desc:"투어 종료 후 스스키노 하차, 저녁 식사 후 호텔 복귀", lat:43.0554, lng:141.3531, query:"すすきの"},
+  forza_to_spr:  {cat:"이동 · 공항", area:"삿포로", name:"숙소 → 삿포로역 이동", jp:"札幌駅", time:"08:00~08:15", desc:"호텔 포르자에서 삿포로역 이동", lat:43.0686, lng:141.3508, query:"札幌駅"},
+  spr_to_cts_jr: {cat:"이동 · 공항", area:"신치토세공항", name:"삿포로역 → 신치토세공항역 이동", jp:"JR快速エアポート 新千歳空港駅", time:"08:15~09:00", desc:"JR 쾌속 에어포트 이용", lat:42.7879, lng:141.6828, query:"新千歳空港駅"},
+  cts_to_intl:   {cat:"이동 · 공항", area:"신치토세공항", name:"공항역 → 국제선 터미널 이동", jp:"新千歳空港 国際線", time:"09:00~09:20", desc:"철도역에서 국제선 터미널 이동", lat:42.7902, lng:141.6815, query:"新千歳空港 国際線ターミナル"},
+  cts_depart_proc:{cat:"이동 · 공항", area:"신치토세공항", name:"체크인 · 수하물 위탁 · 보안검색 · 출국심사", jp:"新千歳空港 出国審査", time:"09:20~10:50", desc:"탑승 수속 및 출국 심사", lat:42.7902, lng:141.6815, query:"新千歳空港 国際線ターミナル"},
+  flight_to_icn: {cat:"이동 · 공항", area:"신치토세공항", name:"귀국 항공 이동 (CTS T1 → ICN T1)", jp:"仁川国際空港 第1ターミナル", time:"11:20~14:35", desc:"신치토세 T1 출발 → 인천 T1 도착", lat:37.4602, lng:126.4407, query:"仁川国際空港 第1ターミナル"},
+
+  // 숙소
+  takimoto_bag:  {cat:"숙소", area:"노보리베츠", name:"짐보관 <타키모토칸>", jp:"第一滝本館", time:"14:30~15:00", desc:"노보리베츠 온천 타키모토칸 수하물 보관", lat:42.4956, lng:141.1462, query:"第一滝本館"},
+  takimoto_in:   {cat:"숙소", area:"노보리베츠", name:"체크인 <타키모토칸>", jp:"第一滝本館", time:"16:30~17:00", desc:"1일차 숙소 체크인 및 온천 휴식", lat:42.4956, lng:141.1462, query:"第一滝本館"},
+  takimoto_out:  {cat:"숙소", area:"노보리베츠", name:"조식 & 체크아웃 <타키모토칸>", jp:"第一滝本館", time:"08:00~09:00", desc:"조식 식사 및 체크아웃", lat:42.4956, lng:141.1462, query:"第一滝本館"},
+  forza_in:      {cat:"숙소", area:"삿포로", name:"체크인 <호텔 포르자>", jp:"ホテルフォルツァ札幌駅前", time:"21:00~21:30", desc:"삿포로 숙소 체크인", lat:43.0663, lng:141.3532, query:"ホテルフォルツァ札幌駅前"},
+  forza_out:     {cat:"숙소", area:"삿포로", name:"기상 & 조식, 체크아웃 <호텔 포르자>", jp:"ホテルフォルツァ札幌駅前", time:"07:30~08:00", desc:"기상·조식 후 체크아웃", lat:43.0663, lng:141.3532, query:"ホテルフォルツァ札幌駅前"},
+
+  // 맛집
+  ramen_dojo:    {cat:"맛집", area:"신치토세공항", name:"점심식사 (라면도장) & 공항 구경", jp:"北海道ラーメン道場", time:"11:30~13:10", desc:"신치토세 공항 라면도장 점심 및 구경", lat:42.7858, lng:141.6882, query:"北海道ラーメン道場 新千歳空港"},
+  otaru_lunch:   {cat:"맛집", area:"오타루", name:"점심식사 (오타루)", jp:"小樽 ランチ", time:"12:10~12:40", desc:"오타루 도착 후 점심 식사", lat:43.1965, lng:140.9950, query:"小樽駅 周辺 ランチ"},
+  samurai_nishino:{cat:"맛집", area:"삿포로", name:"저녁식사 (Rojiura Curry SAMURAI. 니시노점)", jp:"Rojiura Curry SAMURAI. 西野店", time:"19:30~20:30", desc:"수프카레 저녁 식사", lat:43.0762, lng:141.2814, query:"Rojiura Curry SAMURAI. 西野店"},
+
+  // 관광 · 체험
+  jigokudani:    {cat:"관광 · 체험", area:"노보리베츠", name:"지옥계곡 & 오유누마 연못 관광", jp:"登別地獄谷 · 大湯沼", time:"15:00~16:30", desc:"노보리베츠 대표 화산 계곡 및 온천 연못 산책", lat:42.4978, lng:141.1465, query:"登別地獄谷"},
+  sakaimachi:    {cat:"관광 · 체험", area:"오타루", name:"사카이마치 거리 · 오르골당 주변 구경", jp:"堺町通り · 小樽オルゴール堂", time:"12:40~15:30", desc:"상점가 산책 및 오르골당 구경", lat:43.1924, lng:141.0074, query:"小樽オルゴール堂 本館"},
+  otaru_canal:   {cat:"관광 · 체험", area:"오타루", name:"오타루 운하 및 주변 산책", jp:"小樽運河", time:"15:30~16:00", desc:"운하 산책로 및 포토 스팟", lat:43.1981, lng:141.0002, query:"小樽運河"},
+  shiroi_park:   {cat:"관광 · 체험", area:"삿포로", name:"시로이 코이비토 파크", jp:"白い恋人パーク", time:"17:30~19:00", desc:"조명·사진·기념품 구경", lat:43.0887, lng:141.2704, query:"白い恋人パーク"}
+};
+
+const AREA_FALLBACK = {
+  "삿포로":      {lat:43.0686, lng:141.3508, jp:"札幌市"},
+  "노보리베츠":  {lat:42.4956, lng:141.1462, jp:"登別温泉"},
+  "오타루":      {lat:43.1981, lng:141.0002, jp:"小樽市"},
+  "비에이":      {lat:43.5911, lng:142.4631, jp:"美瑛町"},
+  "신치토세공항":{lat:42.7875, lng:141.6850, jp:"新千歳空港"}
+};
+
+const dayMeta = [
+  {date:"1월 15일 · 금요일", short:"1/15 (1일차)", label:"DAY 01", subtitle:"출국 & 노보리베츠 이동"},
+  {date:"1월 16일 · 토요일", short:"1/16 (2일차·이동)", label:"DAY 02", subtitle:"노보리베츠 이동 & 오타루·코이비토 파크 관광"},
+  {date:"1월 17일 · 일요일", short:"1/17 (3일차)", label:"DAY 03", subtitle:"비에이 투어 & 스스키노"},
+  {date:"1월 18일 · 월요일", short:"1/18 (4일차)", label:"DAY 04", subtitle:"공항 이동 & 귀국"}
+];
+
+const DEFAULT_ROUTES = [
+  ["home_to_icn", "icn_t2", "flight_to_cts", "cts_arrival", "cts_bag_dom", "ramen_dojo", "donan_bus", "takimoto_bag", "jigokudani", "takimoto_in"],
+  ["takimoto_out", "nobori_to_spr", "spr_bag_forza", "spr_to_otaru", "otaru_lunch", "sakaimachi", "otaru_canal", "otaru_to_park", "shiroi_park", "park_to_curry", "samurai_nishino", "miyano_to_spr", "forza_in"],
+  ["biei_tour", "susukino_din"],
+  ["forza_out", "forza_to_spr", "spr_to_cts_jr", "cts_to_intl", "cts_depart_proc", "flight_to_icn"]
+];
+
+const ROUTES_KEY = "sapporo_2027_routes_v1";
+const CUSTOM_KEY = "sapporo_2027_custom_v1";
+
+let customPlaces = loadCustomPlaces();
+let places = {...BASE_PLACES, ...customPlaces};
+let dayRoutes = loadRoutes();
+let currentDay = 0;
+let currentPanel = "home";
+let day2MapMode = "all"; // "all" | "detail"
+
+function loadCustomPlaces(){
+  try{
+    const raw = localStorage.getItem(CUSTOM_KEY);
+    if(raw){
+      const obj = JSON.parse(raw);
+      if(obj && typeof obj === "object") return obj;
+    }
+  }catch(e){}
+  return {};
+}
+
+function saveCustomPlaces(){
+  try{ localStorage.setItem(CUSTOM_KEY, JSON.stringify(customPlaces)); }catch(e){}
+  places = {...BASE_PLACES, ...customPlaces};
+}
+
+function loadRoutes(){
+  try{
+    const raw = localStorage.getItem(ROUTES_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      if(Array.isArray(parsed) && parsed.length === 4){
+        return parsed.map(arr => arr.filter(id => places[id]));
+      }
+    }
+  }catch(e){}
+  return JSON.parse(JSON.stringify(DEFAULT_ROUTES));
+}
+
+function saveRoutes(){
+  try{ localStorage.setItem(ROUTES_KEY, JSON.stringify(dayRoutes)); }catch(e){}
+}
+
+const $ = s => document.querySelector(s);
+
+function googleTransitUrl(p){
+  const dest = p.query || `${p.name} ${p.jp || ""}`.trim();
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}&travelmode=transit`;
+}
+
+function jpLine(p){
+  return p.jp ? `<span class="jp-sub">${p.jp}</span>` : "";
+}
+
+function setDay(i){
+  currentDay = (i + 4) % 4;
+  if(currentDay !== 1) day2MapMode = "all";
+  const meta = dayMeta[currentDay];
+  const r = dayRoutes[currentDay] || [];
+  const names = r.map(id => places[id].name);
+
+  $("#posterDay").textContent = meta.label;
+  $("#posterDate").textContent = meta.date;
+  $("#posterTitle").textContent = names.length ? `${meta.subtitle}` : `${currentDay+1}일차 일정 없음`;
+  $("#posterDesc").textContent = names.length ? names.slice(0, 4).join(" → ") + (names.length > 4 ? ` 외 ${names.length - 4}곳` : "") : "[코스 선택] 탭에서 일정을 선택해 주세요";
+  $("#posterChips").innerHTML = names.length
+    ? r.slice(0, 4).map((id, idx) => `<span class="poster-chip">${idx+1}. ${places[id].name}</span>`).join("")
+    : `<span class="poster-chip">일정을 선택해 주세요</span>`;
+  $("#dots").innerHTML = dayMeta.map((_, j) => `<span class="dot ${j===currentDay?"active":""}"></span>`).join("");
+
+  $("#todayLabel").textContent = `${meta.label} · ${meta.date}`;
+  $("#todaySummary").innerHTML = names.length
+    ? `<h3 style="margin:0 0 8px;font-size:16px">${currentDay+1}일차 · ${meta.subtitle} (${names.length}항목)</h3>
+       <p style="margin:0;color:var(--muted);font-size:13px;line-height:1.65">${r.map((id, idx) => {
+         const p = places[id];
+         return `<b>${idx+1}.</b> ${p.name}${p.time ? ` <span style="color:var(--green);font-weight:700">(${p.time})</span>` : ""}${p.jp ? ` <span class="jp-inline">${p.jp}</span>` : ""}`;
+       }).join("<br>")}</p>
+       <div style="display:flex;gap:8px;margin-top:12px">
+         <button class="poster-open" onclick="showPanel('schedule')">일정 자세히 보기</button>
+         <button class="tool-btn" onclick="showPanel('picker')">코스 수정</button>
+       </div>`
+    : `<p style="margin:0;color:var(--muted);font-size:13px">선택된 일정이 없습니다. 코스 선택 탭에서 체크해 주세요.</p>
+       <button class="poster-open" style="margin-top:12px" onclick="showPanel('picker')">코스 선택하러 가기</button>`;
+
+  renderDaySwitch();
+  renderDay();
+  if(currentPanel === "mapPanel") renderMap();
+}
+
+function renderDaySwitch(){
+  $("#daySwitch").innerHTML = dayMeta.map((d, i) => `<button class="${i===currentDay?"active":""}" onclick="setDay(${i})">${d.short}</button>`).join("");
+}
+
+function renderPicker(){
+  const categories = ["이동 · 공항", "숙소", "맛집", "관광 · 체험"];
+  $("#pickerContainer").innerHTML = categories.map(cat => {
+    const items = Object.entries(places).filter(([, p]) => p.cat === cat);
+    if(!items.length) return "";
+    return `
+      <div class="cat-card">
+        <div class="cat-head">${cat}<span>1~4일차 체크</span></div>
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th>일정 · 장소 (한국어 / 일본어)</th>
+              <th class="day-col">1일차<br><small style="font-weight:600">1/15</small></th>
+              <th class="day-col">2일차<br><small style="font-weight:600">1/16</small></th>
+              <th class="day-col">3일차<br><small style="font-weight:600">1/17</small></th>
+              <th class="day-col">4일차<br><small style="font-weight:600">1/18</small></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${items.map(([id, p]) => {
+              const checks = [0,1,2,3].map(dIdx => dayRoutes[dIdx].includes(id) ? "checked" : "");
+              const customBadge = p.isCustom
+                ? `<span class="custom-tag">직접추가</span><button type="button" class="del-btn" onclick="deleteCustomPlace('${id}')">삭제</button>`
+                : "";
+              return `
+                <tr>
+                  <td>
+                    <div class="place-name">${p.name} <span class="area-tag">${p.area}</span>${customBadge}</div>
+                    ${jpLine(p)}
+                    <div class="place-sub">${p.time ? `[${p.time}] ` : ""}${p.desc}</div>
+                  </td>
+                  ${[0,1,2,3].map(dIdx => `
+                    <td class="chk-cell">
+                      <label class="chk-wrap" aria-label="${p.name} ${dIdx+1}일차 선택">
+                        <input type="checkbox" ${checks[dIdx]} onchange="togglePlace(${dIdx}, '${id}', this.checked)">
+                      </label>
+                    </td>
+                  `).join("")}
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }).join("");
+}
+
+function togglePlace(dayIdx, id, checked){
+  const list = dayRoutes[dayIdx];
+  const exists = list.indexOf(id);
+  if(checked && exists === -1){
+    list.push(id);
+  } else if(!checked && exists !== -1){
+    list.splice(exists, 1);
+  }
+  saveRoutes();
+  setDay(currentDay);
+}
+
+function movePlace(dayIdx, idx, dir){
+  const list = dayRoutes[dayIdx];
+  const target = idx + dir;
+  if(target < 0 || target >= list.length) return;
+  [list[idx], list[target]] = [list[target], list[idx]];
+  saveRoutes();
+  setDay(currentDay);
+}
+
+function resetPreset(){
+  dayRoutes = JSON.parse(JSON.stringify(DEFAULT_ROUTES));
+  saveRoutes();
+  renderPicker();
+  setDay(currentDay);
+}
+
+function clearAll(){
+  dayRoutes = [[], [], [], []];
+  saveRoutes();
+  renderPicker();
+  setDay(currentDay);
+}
+
+function shareSelection(){
+  const lines = dayMeta.map((m, dIdx) => {
+    const items = dayRoutes[dIdx].map((id, i) => {
+      const p = places[id];
+      return `  ${i+1}. ${p.name}${p.time ? ` (${p.time})` : ""}`;
+    }).join("\n") || "  선택 없음";
+    return `📅 ${m.short} · ${m.subtitle}\n${items}`;
+  }).join("\n\n");
+  const text = `[삿포로 3박 4일 여행 일정 · 2027.01.15~01.18]\n🏨 숙소: 타키모토칸(1/15), 호텔 포르자(1/16~1/18)\n\n${lines}`;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(() => alert("일정이 복사되었습니다! 카톡에 붙여넣어 주세요."));
+  } else {
+    prompt("아래 내용을 복사해 주세요:", text);
+  }
+}
+
+function openAddModal(){
+  $("#addPlaceForm").reset();
+  $("#addModal").classList.add("open");
+  setTimeout(() => $("#inName").focus(), 60);
+}
+
+function closeAddModal(){
+  $("#addModal").classList.remove("open");
+}
+
+function deleteCustomPlace(id){
+  if(!customPlaces[id]) return;
+  if(!confirm(`'${customPlaces[id].name}' 직접 추가 장소를 삭제할까요?`)) return;
+  delete customPlaces[id];
+  saveCustomPlaces();
+  dayRoutes = dayRoutes.map(arr => arr.filter(x => x !== id));
+  saveRoutes();
+  renderPicker();
+  setDay(currentDay);
+}
+
+function submitCustomPlace(e){
+  e.preventDefault();
+  const name = $("#inName").value.trim();
+  const jp = $("#inJp").value.trim();
+  const cat = $("#inCat").value;
+  const area = $("#inArea").value;
+  const desc = $("#inDesc").value.trim() || `${area} 직접 추가 일정`;
+  if(!name) return;
+
+  const fb = AREA_FALLBACK[area] || AREA_FALLBACK["삿포로"];
+  const id = "custom_" + Date.now();
+  const jitterLat = (Math.random() - 0.5) * 0.012;
+  const jitterLng = (Math.random() - 0.5) * 0.015;
+
+  customPlaces[id] = {
+    cat,
+    area,
+    name,
+    jp: jp || fb.jp,
+    time: "자유 시간",
+    desc,
+    lat: fb.lat + jitterLat,
+    lng: fb.lng + jitterLng,
+    query: `${name} ${jp || fb.jp}`.trim(),
+    isCustom: true
+  };
+  saveCustomPlaces();
+
+  if(!dayRoutes[currentDay].includes(id)){
+    dayRoutes[currentDay].push(id);
+    saveRoutes();
+  }
+
+  closeAddModal();
+  renderPicker();
+  setDay(currentDay);
+  alert(`'${name}'이(가) ${currentDay+1}일차 일정에 추가되었습니다!`);
+}
+
+function renderDay(){
+  const meta = dayMeta[currentDay];
+  const list = dayRoutes[currentDay] || [];
+
+  let html = `<div class="day-banner">
+    <h2>${meta.label} · ${meta.date}</h2>
+    <p>${meta.subtitle} (총 ${list.length}개 항목)</p>
+  </div>`;
+
+  if(!list.length){
+    html += `<div class="empty-box">선택된 일정이 없습니다.<br><strong>[코스 선택]</strong> 탭에서 원하는 항목을 체크해 주세요.<br><br><button type="button" class="tool-btn primary" onclick="showPanel('picker')">코스 선택하러 가기</button></div>`;
+    $("#dayContent").innerHTML = html;
+    return;
+  }
+
+  html += `<div class="timeline">`;
+  list.forEach((id, idx) => {
+    const p = places[id];
+    const upDisabled = idx === 0 ? "disabled" : "";
+    const dnDisabled = idx === list.length - 1 ? "disabled" : "";
+    html += `
+      <div class="event">
+        <div class="event-head">
+          <div class="event-title-box">
+            <time>${idx+1}번째 · ${p.time || "일정"} · ${p.area}</time>
+            <h3>${p.name}</h3>
+            ${jpLine(p)}
+          </div>
+          <div class="order-btns" aria-label="순서 변경">
+            <button type="button" class="order-btn" ${upDisabled} onclick="movePlace(${currentDay}, ${idx}, -1)" title="위로">▲</button>
+            <button type="button" class="order-btn" ${dnDisabled} onclick="movePlace(${currentDay}, ${idx}, 1)" title="아래로">▼</button>
+          </div>
+        </div>
+        <p>${p.desc}</p>
+        <div class="place-actions">
+          <a class="mini-btn primary" target="_blank" rel="noopener" href="${googleTransitUrl(p)}">현위치 → 구글맵 대중교통</a>
+        </div>
+      </div>
+    `;
+  });
+  html += `</div>`;
+  $("#dayContent").innerHTML = html;
+}
+
+function setDay2MapMode(mode){
+  day2MapMode = mode;
+  renderMap();
+}
+
+function renderMapDays(){
+  $("#mapDays").innerHTML = dayMeta.map((d, i) => `<button class="${i===currentDay?"active":""}" onclick="setDay(${i})">${d.short}</button>`).join("");
+}
+
+/* 일러스트 도식형 지도 SVG 생성 */
+function buildSchematicSvg(points, opts){
+  const {badgeText, subtitleText, showModeSwitch, activeMode, regions} = opts;
+  const W = 720, H = 400;
+  const padX = 82, padTop = 76, padBot = 52;
+
+  let coords = [];
+  if(points.length === 1){
+    coords = [{x: W * 0.5, y: H * 0.52}];
+  } else if(points.length > 1){
+    const lats = points.map(p => p.lat);
+    const lngs = points.map(p => p.lng);
+    const minLat = Math.min(...lats), maxLat = Math.max(...lats);
+    const minLng = Math.min(...lngs), maxLng = Math.max(...lngs);
+    const spanLat = Math.max(maxLat - minLat, 0.015);
+    const spanLng = Math.max(maxLng - minLng, 0.02);
+
+    coords = points.map((p, idx) => {
+      const nx = (p.lng - minLng) / spanLng;
+      const ny = 1 - (p.lat - minLat) / spanLat;
+      let x = padX + nx * (W - padX * 2);
+      let y = padTop + ny * (H - padTop - padBot);
+      // 동일 좌표/인접 핀 겹침 방지
+      for(let k = 0; k < idx; k++){
+        const dx = x - coords[k].x;
+        const dy = y - coords[k].y;
+        if(Math.hypot(dx, dy) < 38){
+          x += (idx % 2 === 0 ? 34 : -34);
+          y += (k % 2 === 0 ? -24 : 24);
+        }
+      }
+      x = Math.max(54, Math.min(W - 54, x));
+      y = Math.max(padTop + 14, Math.min(H - 36, y));
+      return {x, y};
+    });
+  }
+
+  const polyline = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
+
+  const regionBadges = (regions || []).map((r, idx) => {
+    const rx = 24 + idx * 145;
+    return `<g transform="translate(${rx}, 46)">
+      <rect x="0" y="0" width="134" height="22" rx="11" fill="#ffffff" fill-opacity="0.86" stroke="#c5d9e4"/>
+      <text x="67" y="15" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3b6e8c">${r}</text>
+    </g>`;
+  }).join("");
+
+  const pinsHtml = coords.map((c, idx) => {
+    const p = points[idx];
+    const shortLabel = p.name.replace(/<[^>]+>/g, "").slice(0, 11);
+    const labelAbove = c.y > 120;
+    const tagY = labelAbove ? c.y - 34 : c.y + 22;
+    return `
+      <g>
+        <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="15" fill="#3b6e8c" stroke="#ffffff" stroke-width="3"/>
+        <text x="${c.x.toFixed(1)}" y="${(c.y + 4.5).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="900" fill="#ffffff">${idx + 1}</text>
+        <rect x="${(c.x - 56).toFixed(1)}" y="${tagY.toFixed(1)}" width="112" height="19" rx="9" fill="#ffffff" fill-opacity="0.92" stroke="#cfe0ea"/>
+        <text x="${c.x.toFixed(1)}" y="${(tagY + 13).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="800" fill="#1f313d">${shortLabel}</text>
+      </g>
+    `;
+  }).join("");
+
+  return `
+    <svg class="route-svg" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="일러스트 동선 지도">
+      <defs>
+        <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#d8ebf4"/>
+          <stop offset="100%" stop-color="#c3dfec"/>
+        </linearGradient>
+        <linearGradient id="landGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f7f5ed"/>
+          <stop offset="100%" stop-color="#edeae0"/>
+        </linearGradient>
+      </defs>
+
+      <!-- 배경 바다 & 일러스트 지형 -->
+      <rect width="${W}" height="${H}" fill="url(#seaGrad)"/>
+      <path d="M0,25 L720,25 L720,295 C630,275 560,315 470,290 C360,260 250,335 120,310 C65,300 25,320 0,330 Z" fill="url(#landGrad)" stroke="#d4cfc2" stroke-width="2"/>
+
+      <!-- 장식용 산·구름·파도 일러스트 -->
+      <path d="M110,165 L145,112 L180,165 Z" fill="#dfddd2" stroke="#c5c2b4" stroke-width="1.5"/>
+      <path d="M155,165 L182,126 L208,165 Z" fill="#e7e5dc" stroke="#c5c2b4" stroke-width="1.5"/>
+      <path d="M510,130 L542,84 L574,130 Z" fill="#dfddd2" stroke="#c5c2b4" stroke-width="1.5"/>
+      <ellipse cx="620" cy="82" rx="34" ry="11" fill="#ffffff" fill-opacity="0.7"/>
+      <path d="M590,348 Q604,341 618,348 T646,348" fill="none" stroke="#8eb9cf" stroke-width="2" stroke-linecap="round"/>
+      <path d="M490,366 Q504,359 518,366 T546,366" fill="none" stroke="#8eb9cf" stroke-width="2" stroke-linecap="round"/>
+
+      <!-- 상단 바 -->
+      <rect x="16" y="14" width="84" height="24" rx="12" fill="#3b6e8c"/>
+      <text x="58" y="30" text-anchor="middle" font-size="11" font-weight="900" fill="#ffffff">${badgeText}</text>
+      <text x="112" y="30" font-size="12" font-weight="800" fill="#1f313d">${subtitleText}</text>
+
+      ${regionBadges}
+
+      <!-- 동선 연결 라인 -->
+      ${coords.length > 1 ? `
+        <polyline points="${polyline}" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+        <polyline points="${polyline}" fill="none" stroke="#3b6e8c" stroke-width="3" stroke-dasharray="7,6" stroke-linecap="round" stroke-linejoin="round"/>
+      ` : ""}
+
+      <!-- 핀 -->
+      ${pinsHtml}
+
+      ${coords.length === 0 ? `
+        <text x="${W/2}" y="${H/2 + 10}" text-anchor="middle" font-size="14" font-weight="800" fill="#546a78">선택된 일정이 없습니다. [코스 선택]에서 체크해 주세요.</text>
+      ` : ""}
+    </svg>
+  `;
+}
+
+function renderMap(){
+  renderMapDays();
+  const meta = dayMeta[currentDay];
+  const fullList = (dayRoutes[currentDay] || []).map(id => places[id]);
+
+  let filtered = fullList;
+  let subtitle = meta.subtitle;
+  let regions = [...new Set(fullList.map(p => p.area))];
+  let switchBarHtml = "";
+
+  // 이동일(2일차, 1/16) 전용 보기 전환 스위치
+  if(currentDay === 1){
+    const otaruAndSapporoFocus = fullList.filter(p => p.area === "오타루" || p.id === "spr_to_otaru" || p.id === "otaru_to_park" || p.id === "shiroi_park" || p.id === "park_to_curry" || p.id === "samurai_nishino");
+    if(day2MapMode === "detail" && otaruAndSapporoFocus.length){
+      filtered = otaruAndSapporoFocus;
+      subtitle = "오타루 · 시로이 코이비토 · 니시노 집중 동선";
+      regions = ["오타루", "시로이 코이비토", "니시노"];
+    } else {
+      subtitle = "노보리베츠 → 삿포로 → 오타루 이동 흐름";
+      regions = ["노보리베츠", "삿포로역", "오타루"];
+    }
+
+    switchBarHtml = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:#f7fbfd;border-bottom:1px solid var(--line);flex-wrap:wrap">
+        <span style="font-size:12px;font-weight:800;color:var(--muted)">이동일 지도 보기:</span>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="tool-btn ${day2MapMode === "all" ? "primary" : ""}" onclick="setDay2MapMode('all')">전체 이동</button>
+          <button type="button" class="tool-btn ${day2MapMode === "detail" ? "primary" : ""}" onclick="setDay2MapMode('detail')">오타루·시내 상세</button>
+        </div>
+      </div>
+    `;
+  }
+
+  $("#map").innerHTML = switchBarHtml + buildSchematicSvg(filtered, {
+    badgeText: meta.label,
+    subtitleText: subtitle,
+    regions
+  });
+
+  if(!filtered.length){
+    $("#mapList").innerHTML = `<div class="empty-box">표시할 일정이 없습니다. [코스 선택] 탭에서 장소를 선택해 주세요.</div>`;
+    return;
+  }
+
+  $("#mapList").innerHTML = filtered.map((p, idx) => `
+    <div class="map-place">
+      <div class="map-place-head">
+        <span class="num">${idx + 1}</span>
+        <div class="map-place-info">
+          <b>${p.name} <span class="area-tag">${p.area}</span></b>
+          ${jpLine(p)}
+          <small>${p.time ? `[${p.time}] ` : ""}${p.desc}</small>
+        </div>
+      </div>
+      <div class="place-actions">
+        <a class="mini-btn primary" target="_blank" rel="noopener" href="${googleTransitUrl(p)}">현위치 → 구글맵 대중교통 길찾기</a>
+      </div>
+    </div>
+  `).join("");
+}
+
+function showPanel(panelId){
+  currentPanel = panelId;
+  document.querySelectorAll(".panel").forEach(el => el.classList.toggle("active", el.id === panelId));
+  document.querySelectorAll(".navtabs button, .bottom-inner button").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.panel === panelId);
+  });
+  if(panelId === "mapPanel") renderMap();
+  if(panelId === "schedule") renderDay();
+  if(panelId === "picker") renderPicker();
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+document.querySelectorAll(".navtabs button, .bottom-inner button").forEach(btn => {
+  btn.addEventListener("click", () => showPanel(btn.dataset.panel));
+});
+
+$("#prev").addEventListener("click", () => setDay(currentDay - 1));
+$("#next").addEventListener("click", () => setDay(currentDay + 1));
+$("#openDay").addEventListener("click", () => showPanel("schedule"));
+
+let touchStartX = 0;
+const posterEl = $("#poster");
+posterEl.addEventListener("touchstart", e => {
+  if(e.touches && e.touches[0]) touchStartX = e.touches[0].clientX;
+}, {passive: true});
+posterEl.addEventListener("touchend", e => {
+  if(!e.changedTouches || !e.changedTouches[0]) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  if(Math.abs(dx) > 45){
+    setDay(currentDay + (dx < 0 ? 1 : -1));
+  }
+}, {passive: true});
+
+renderPicker();
+setDay(0);
+</script>
+</body>
+</html>
