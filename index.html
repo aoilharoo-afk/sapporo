@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#3b6e8c">
 <meta name="description" content="2027년 1월 삿포로·노보리베츠·오타루·비에이 3박 4일 여행 안내">
 <title>SAPPORO TRIP · 01.15–01.18</title>
-<link rel="apple-touch-icon" sizes="180x180" href="./icon.png">
-<link rel="icon" type="image/png" href="./icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon.PNG">
+<link rel="icon" type="image/png" href="./icon.PNG">
 <style>
 :root{--green:#3b6e8c;--green2:#5e8ea8;--pale:#e6f0f5;--pale2:#f2f7fa;--ink:#1f313d;--muted:#677985;--line:#dce6ec;--cream:#fafcfd;--white:#fff;--shadow:0 8px 24px rgba(31,49,61,.07)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:16px;line-height:1.55}button,a,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:760px;margin:0 auto;padding:0 16px 104px}.hero{padding:24px 0 14px}.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--green);font-weight:800}.hero h1{font-size:28px;line-height:1.2;margin:7px 0 6px;letter-spacing:-.04em}.hero p{margin:0;color:var(--muted);font-size:14px}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px}.pill{background:var(--pale);color:var(--green);padding:6px 11px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
@@ -91,13 +91,13 @@
 .chk-wrap{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;cursor:pointer}
 .chk-wrap input{width:19px;height:19px;accent-color:var(--green);cursor:pointer;margin:0}
 
-/* 동선 지도 */
-#map{display:block;min-height:220px;border-radius:18px;border:1px solid var(--line);overflow:hidden;background:#dfeef5;box-shadow:var(--shadow)}
+/* 동선 지도 (제주 스타일 연한 배경 + DAY 라벨 + 랜드마크 + 꺾은선/동선) */
+#map{display:block;min-height:220px;border-radius:20px;border:1px solid #d9e6ed;overflow:hidden;background:#f3f7f9;box-shadow:var(--shadow)}
 .route-svg{width:100%;height:auto;display:block}
 .map-tools{display:flex;gap:7px;overflow:auto;padding:2px 0 10px}
 .map-tools button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:800;white-space:nowrap}
 .map-tools button.active{background:var(--pale);border-color:#c2d7e3;color:var(--green)}
-.map-subbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 13px;background:#f7fbfd;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.map-subbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 13px;background:rgba(255,255,255,.78);border-bottom:1px solid #e2ecf2;flex-wrap:wrap}
 .map-subbar-label{font-size:12px;font-weight:800;color:var(--muted)}
 .map-subtabs{display:flex;gap:6px;flex-wrap:wrap}
 .map-list{display:grid;gap:10px;margin-top:12px}
@@ -268,7 +268,7 @@ label.kv input[type="checkbox"]{width:16px;height:16px;accent-color:var(--green)
  <div class="section-head"><h2>날짜별 이동 지도</h2><p>일차별 요약 및 권역 확대 동선</p></div>
  <div class="map-tools" id="mapDays"></div>
  <div id="map"></div>
- <div class="note">지도 상단 스위치로 <strong>전체 요약 동선</strong>과 <strong>권역별 확대 동선</strong>을 전환할 수 있습니다.<br>지도에는 번호만 표시되며, 각 장소의 상세 위치와 길찾기는 아래 목록에서 확인하세요.</div>
+ <div class="note">상단 스위치로 <strong>전체 요약</strong>과 <strong>권역 확대</strong>를 바꿀 수 있고, 지도에는 <strong>번호</strong>만 표시됩니다.<br>장소명·시간·길찾기는 아래 카드 목록에서 확인해 주세요.</div>
  <div class="map-list" id="mapList"></div>
 </section>
 
@@ -489,8 +489,8 @@ const DEFAULT_ROUTES = [
   ["forza_out", "forza_to_spr", "spr_to_cts_jr", "cts_to_intl", "cts_depart_proc", "flight_to_icn", "icn_to_home"]
 ];
 
-const ROUTES_KEY = "sapporo_2027_routes_v3";
-const CUSTOM_KEY = "sapporo_2027_custom_v3";
+const ROUTES_KEY = "sapporo_2027_routes_v4";
+const CUSTOM_KEY = "sapporo_2027_custom_v4";
 const CHECKLIST_KEY = "sapporo_2027_checklist_v1";
 
 let customPlaces = loadCustomPlaces();
@@ -500,25 +500,25 @@ let currentDay = 0;
 let currentPanel = "home";
 let highlightTimer = null;
 
-// 일차별 지도 서브 뷰 상태
+// 일차별 지도 서브 뷰 상태 (요약 / 확대)
 const mapSubModes = ["summary", "summary", "summary", "summary"];
 const DAY_MAP_MODES = [
   [
-    {id:"summary", label:"전체 요약 (인천→공항→노보리베츠)"},
+    {id:"summary", label:"전체 요약"},
     {id:"nobori",  label:"노보리베츠 확대"}
   ],
   [
-    {id:"summary", label:"전체 요약 (노보리베츠→삿포로→오타루)"},
+    {id:"summary", label:"전체 요약"},
     {id:"otaru",   label:"오타루 확대"},
     {id:"sapporo", label:"삿포로·코이비토 확대"}
   ],
   [
-    {id:"summary", label:"전체 요약 (삿포로→비에이→스스키노)"},
+    {id:"summary", label:"전체 요약"},
     {id:"biei",    label:"비에이 투어 확대"},
     {id:"susukino",label:"스스키노·숙소 확대"}
   ],
   [
-    {id:"summary", label:"귀국 동선 (삿포로→공항→인천)"}
+    {id:"summary", label:"귀국 동선"}
   ]
 ];
 
@@ -876,57 +876,50 @@ function renderMapDays(){
   $("#mapDays").innerHTML = dayMeta.map((d, i) => `<button class="${i===currentDay?"active":""}" onclick="setDay(${i})">${d.short}</button>`).join("");
 }
 
-/* 권역별 실제 지리 기반 일러스트 SVG + 핵심 랜드마크 + 번호 전용 핀 */
+/* 권역별 포커스 뷰(tight bounding box + 산/메트로 랜드마크 배지 + 연한 DAY 워터마크) */
 function getMapConfig(dayIdx, mode, entries){
   const allPts = entries.map(([id, p], idx) => ({id, p, num: idx + 1}));
 
-  // 1일차
   if(dayIdx === 0){
     if(mode === "nobori"){
       const sub = allPts.filter(x => x.p.area === "노보리베츠");
       return {
         theme: "nobori",
-        badge: "DAY 01 · 노보리베츠",
-        title: "노보리베츠 온천 권역 상세 동선",
-        geo: {minLng: 141.132, maxLng: 141.162, minLat: 42.486, maxLat: 42.505},
+        dayLabel: "DAY 01",
+        geo: {minLng: 141.138, maxLng: 141.158, minLat: 42.490, maxLat: 42.502},
         landmarks: [
-          {name:"노보리베츠역 방면", lat:42.4875, lng:141.1565},
-          {name:"온천 터미널", lat:42.4945, lng:141.1450},
-          {name:"타키모토칸", lat:42.4958, lng:141.1465},
-          {name:"지옥계곡·오유누마", lat:42.4995, lng:141.1475}
+          {kind:"station", name:"노보리베츠역", lat:42.4912, lng:141.1558},
+          {kind:"mountain", name:"지옥계곡·산", lat:42.4998, lng:141.1472},
+          {kind:"station", name:"타키모토칸", lat:42.4956, lng:141.1462}
         ],
         pts: sub.length ? sub : allPts
       };
     }
     return {
-      theme: "flight_hokkaido",
-      badge: "DAY 01 · 전체 요약",
-      title: "인천공항 → 신치토세공항 → 노보리베츠",
-      geo: {minLng: 141.05, maxLng: 141.80, minLat: 42.42, maxLat: 42.88},
+      theme: "hokkaido_south_air",
+      dayLabel: "DAY 01",
+      geo: {minLng: 141.08, maxLng: 141.76, minLat: 42.45, maxLat: 42.84},
       landmarks: [
-        {name:"신치토세 공항", lat:42.7875, lng:141.6850},
-        {name:"도마코마이 해안", lat:42.6350, lng:141.6000},
-        {name:"노보리베츠 온천", lat:42.4956, lng:141.1462}
+        {kind:"station", name:"신치토세공항", lat:42.7875, lng:141.6850},
+        {kind:"mountain", name:"노보리베츠산", lat:42.5020, lng:141.1450},
+        {kind:"station", name:"노보리베츠온천", lat:42.4956, lng:141.1462}
       ],
       pts: allPts,
-      showFlightInset: true
+      flightBadge: "인천 ICN ✈️ 신치토세 CTS"
     };
   }
 
-  // 2일차
   if(dayIdx === 1){
     if(mode === "otaru"){
       const sub = allPts.filter(x => x.p.area === "오타루" || x.id === "spr_to_otaru");
       return {
         theme: "otaru",
-        badge: "DAY 02 · 오타루 확대",
-        title: "오타루역 · 사카이마치 · 오타루 운하",
-        geo: {minLng: 140.986, maxLng: 141.016, minLat: 43.188, maxLat: 43.204},
+        dayLabel: "DAY 02",
+        geo: {minLng: 140.988, maxLng: 141.014, minLat: 43.189, maxLat: 43.202},
         landmarks: [
-          {name:"오타루역", lat:43.1976, lng:140.9937},
-          {name:"오타루 운하", lat:43.1986, lng:141.0012},
-          {name:"사카이마치 거리", lat:43.1945, lng:141.0045},
-          {name:"오르골당", lat:43.1916, lng:141.0082}
+          {kind:"station", name:"오타루역", lat:43.1976, lng:140.9937},
+          {kind:"mountain", name:"텐구야마 산", lat:43.1905, lng:140.9895},
+          {kind:"station", name:"오타루운하", lat:43.1986, lng:141.0005}
         ],
         pts: sub.length ? sub : allPts
       };
@@ -935,46 +928,40 @@ function getMapConfig(dayIdx, mode, entries){
       const sub = allPts.filter(x => x.p.area === "삿포로" || x.id === "otaru_to_park");
       return {
         theme: "sapporo_city",
-        badge: "DAY 02 · 삿포로 확대",
-        title: "시로이 코이비토 · 니시노 · 삿포로역",
-        geo: {minLng: 141.255, maxLng: 141.372, minLat: 43.052, maxLat: 43.098},
+        dayLabel: "DAY 02",
+        geo: {minLng: 141.260, maxLng: 141.366, minLat: 43.058, maxLat: 43.095},
         landmarks: [
-          {name:"시로이 코이비토", lat:43.0887, lng:141.2704},
-          {name:"미야노사와역", lat:43.0895, lng:141.2772},
-          {name:"니시노 방면", lat:43.0762, lng:141.2814},
-          {name:"삿포로역", lat:43.0686, lng:141.3508},
-          {name:"오도리·스스키노", lat:43.0580, lng:141.3535}
+          {kind:"station", name:"미야노사와역", lat:43.0895, lng:141.2772},
+          {kind:"station", name:"삿포로역", lat:43.0686, lng:141.3508},
+          {kind:"mountain", name:"테이네 산방면", lat:43.0920, lng:141.2630}
         ],
         pts: sub.length ? sub : allPts
       };
     }
     return {
-      theme: "south_hokkaido",
-      badge: "DAY 02 · 전체 요약",
-      title: "노보리베츠 → 삿포로역 → 오타루 이동",
-      geo: {minLng: 140.92, maxLng: 141.48, minLat: 42.44, maxLat: 43.26},
+      theme: "hokkaido_west",
+      dayLabel: "DAY 02",
+      geo: {minLng: 140.95, maxLng: 141.44, minLat: 42.46, maxLat: 43.24},
       landmarks: [
-        {name:"노보리베츠", lat:42.4956, lng:141.1462},
-        {name:"삿포로역", lat:43.0686, lng:141.3508},
-        {name:"오타루역", lat:43.1976, lng:140.9937}
+        {kind:"station", name:"오타루역", lat:43.1976, lng:140.9937},
+        {kind:"station", name:"삿포로역", lat:43.0686, lng:141.3508},
+        {kind:"station", name:"노보리베츠", lat:42.4956, lng:141.1462},
+        {kind:"mountain", name:"홋카이도 산악", lat:42.8400, lng:141.0300}
       ],
       pts: allPts
     };
   }
 
-  // 3일차
   if(dayIdx === 2){
     if(mode === "biei"){
       const sub = allPts.filter(x => x.p.area === "비에이" || x.id === "biei_tour");
       return {
         theme: "biei",
-        badge: "DAY 03 · 비에이 확대",
-        title: "비에이 설원 투어 권역",
-        geo: {minLng: 142.38, maxLng: 142.68, minLat: 43.46, maxLat: 43.66},
+        dayLabel: "DAY 03",
+        geo: {minLng: 142.40, maxLng: 142.65, minLat: 43.48, maxLat: 43.64},
         landmarks: [
-          {name:"비에이역", lat:43.5911, lng:142.4631},
-          {name:"패치워크 언덕", lat:43.6210, lng:142.4350},
-          {name:"청의 호수·흰수염폭포", lat:43.4935, lng:142.6140}
+          {kind:"station", name:"비에이역", lat:43.5911, lng:142.4631},
+          {kind:"mountain", name:"도카치다케 연봉", lat:43.4880, lng:142.6350}
         ],
         pts: sub.length ? sub : allPts
       };
@@ -983,139 +970,130 @@ function getMapConfig(dayIdx, mode, entries){
       const sub = allPts.filter(x => x.p.area === "스스키노" || x.p.area === "삿포로");
       return {
         theme: "sapporo_city",
-        badge: "DAY 03 · 스스키노 확대",
-        title: "스스키노 저녁 식사 & 호텔 포르자 복귀",
-        geo: {minLng: 141.340, maxLng: 141.366, minLat: 43.050, maxLat: 43.073},
+        dayLabel: "DAY 03",
+        geo: {minLng: 141.344, maxLng: 141.362, minLat: 43.052, maxLat: 43.071},
         landmarks: [
-          {name:"삿포로역", lat:43.0686, lng:141.3508},
-          {name:"호텔 포르자", lat:43.0663, lng:141.3532},
-          {name:"오도리역", lat:43.0605, lng:141.3535},
-          {name:"스스키노역", lat:43.0554, lng:141.3531}
+          {kind:"station", name:"삿포로역", lat:43.0686, lng:141.3508},
+          {kind:"station", name:"스스키노역", lat:43.0554, lng:141.3531},
+          {kind:"mountain", name:"모이와야마 방면", lat:43.0535, lng:141.3455}
         ],
         pts: sub.length ? sub : allPts
       };
     }
     return {
-      theme: "central_hokkaido",
-      badge: "DAY 03 · 전체 요약",
-      title: "삿포로역 출발 → 비에이 투어 → 스스키노",
-      geo: {minLng: 141.25, maxLng: 142.65, minLat: 43.00, maxLat: 43.70},
+      theme: "hokkaido_central",
+      dayLabel: "DAY 03",
+      geo: {minLng: 141.28, maxLng: 142.58, minLat: 43.02, maxLat: 43.66},
       landmarks: [
-        {name:"삿포로역", lat:43.0686, lng:141.3508},
-        {name:"스스키노역", lat:43.0554, lng:141.3531},
-        {name:"비에이", lat:43.5911, lng:142.4631}
+        {kind:"station", name:"삿포로역", lat:43.0686, lng:141.3508},
+        {kind:"station", name:"스스키노역", lat:43.0554, lng:141.3531},
+        {kind:"station", name:"비에이역", lat:43.5911, lng:142.4631},
+        {kind:"mountain", name:"다이세츠산계", lat:43.6200, lng:142.5500}
       ],
       pts: allPts
     };
   }
 
-  // 4일차
   return {
-    theme: "flight_hokkaido",
-    badge: "DAY 04 · 귀국 동선",
-    title: "삿포로역 → 신치토세공항 → 인천 귀국",
-    geo: {minLng: 141.28, maxLng: 141.76, minLat: 42.72, maxLat: 43.12},
+    theme: "hokkaido_south_air",
+    dayLabel: "DAY 04",
+    geo: {minLng: 141.31, maxLng: 141.73, minLat: 42.75, maxLat: 43.10},
     landmarks: [
-      {name:"삿포로역", lat:43.0686, lng:141.3508},
-      {name:"신치토세 공항", lat:42.7875, lng:141.6850}
+      {kind:"station", name:"삿포로역", lat:43.0686, lng:141.3508},
+      {kind:"station", name:"신치토세공항", lat:42.7875, lng:141.6850},
+      {kind:"mountain", name:"시코츠·엔이와 산", lat:42.8450, lng:141.3550}
     ],
     pts: allPts,
-    showReturnInset: true
+    flightBadge: "신치토세 CTS ✈️ 인천 ICN"
   };
 }
 
 function buildSchematicSvg(cfg){
-  const W = 720, H = 400;
-  const box = {x: 54, y: 54, w: W - 108, h: H - 92};
-  const {geo, theme, badge, title, landmarks, pts, showFlightInset, showReturnInset} = cfg;
+  const W = 720, H = 410;
+  const box = {x: 68, y: 66, w: W - 136, h: H - 118};
+  const {geo, theme, dayLabel, landmarks, pts, flightBadge} = cfg;
 
   const project = (lat, lng) => {
-    const spanLng = Math.max(geo.maxLng - geo.minLng, 0.01);
-    const spanLat = Math.max(geo.maxLat - geo.minLat, 0.01);
+    const spanLng = Math.max(geo.maxLng - geo.minLng, 0.008);
+    const spanLat = Math.max(geo.maxLat - geo.minLat, 0.006);
     return {
       x: box.x + ((lng - geo.minLng) / spanLng) * box.w,
       y: box.y + ((geo.maxLat - lat) / spanLat) * box.h
     };
   };
 
-  // 권역별 지형/해안선/운하 일러스트 배경
-  let terrainSvg = "";
-  if(theme === "flight_hokkaido" || theme === "south_hokkaido"){
-    terrainSvg = `
-      <rect width="${W}" height="${H}" fill="#d8ebf3"/>
-      <path d="M 38 40 L 720 40 L 720 355 C 620 335 520 365 420 330 C 315 295 230 355 125 320 C 75 302 45 220 38 40 Z" fill="#f5f3ea" stroke="#9eb9c7" stroke-width="2.5"/>
-      <path d="M 0 110 C 80 118 140 165 165 215 C 120 245 60 250 0 245 Z" fill="#d8ebf3"/>
-      <g fill="none" stroke="#9bc2d4" stroke-width="2" stroke-linecap="round">
-        <path d="M 55 280 Q 68 274 81 280 T 107 280"/>
-        <path d="M 540 375 Q 553 369 566 375 T 592 375"/>
+  // 제주 스타일의 부드럽고 연한 파스텔 지형 배경
+  let bgSvg = "";
+  if(theme === "hokkaido_south_air" || theme === "hokkaido_west" || theme === "hokkaido_central"){
+    bgSvg = `
+      <rect width="${W}" height="${H}" fill="#e6f1f6"/>
+      <path d="M 18 22 C 260 12 500 18 702 24 L 702 362 C 570 342 440 374 310 340 C 195 310 95 352 18 326 Z" fill="#f7f5ed" stroke="#b9d0dc" stroke-width="2"/>
+      <path d="M 0 92 C 75 102 125 152 145 208 C 95 232 45 238 0 232 Z" fill="#e6f1f6"/>
+      <g fill="none" stroke="#9ec4d6" stroke-width="2" stroke-linecap="round">
+        <path d="M 42 292 Q 55 286 68 292 T 94 292"/>
+        <path d="M 590 384 Q 603 378 616 384 T 642 384"/>
       </g>
     `;
   } else if(theme === "otaru"){
-    terrainSvg = `
-      <rect width="${W}" height="${H}" fill="#f5f3ea"/>
-      <path d="M 430 0 L 720 0 L 720 400 L 535 400 C 505 280 465 140 430 0 Z" fill="#d8ebf3" stroke="#9eb9c7" stroke-width="2.5"/>
-      <path d="M 415 48 C 445 165 478 275 505 375" fill="none" stroke="#8fc1d9" stroke-width="14" stroke-linecap="round"/>
-      <path d="M 415 48 C 445 165 478 275 505 375" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 6" stroke-linecap="round"/>
+    bgSvg = `
+      <rect width="${W}" height="${H}" fill="#f7f5ed"/>
+      <path d="M 465 0 L 720 0 L 720 410 L 560 410 C 532 280 495 140 465 0 Z" fill="#e6f1f6" stroke="#b9d0dc" stroke-width="2"/>
+      <path d="M 452 44 C 482 165 512 280 538 386" fill="none" stroke="#a6cde0" stroke-width="14" stroke-linecap="round"/>
+      <path d="M 452 44 C 482 165 512 280 538 386" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 6" stroke-linecap="round"/>
     `;
   } else if(theme === "sapporo_city"){
-    terrainSvg = `
-      <rect width="${W}" height="${H}" fill="#f5f3ea"/>
-      <g stroke="#e3dfd3" stroke-width="2">
-        <line x1="60" y1="150" x2="680" y2="150"/>
-        <line x1="60" y1="245" x2="680" y2="245"/>
-        <line x1="60" y1="320" x2="680" y2="320"/>
-        <line x1="210" y1="55" x2="210" y2="380"/>
-        <line x1="470" y1="55" x2="470" y2="380"/>
-        <line x1="565" y1="55" x2="565" y2="380"/>
+    bgSvg = `
+      <rect width="${W}" height="${H}" fill="#f7f5ed"/>
+      <g stroke="#e6e1d5" stroke-width="2">
+        <line x1="36" y1="138" x2="684" y2="138"/>
+        <line x1="36" y1="226" x2="684" y2="226"/>
+        <line x1="36" y1="312" x2="684" y2="312"/>
+        <line x1="175" y1="42" x2="175" y2="380"/>
+        <line x1="360" y1="42" x2="360" y2="380"/>
+        <line x1="545" y1="42" x2="545" y2="380"/>
       </g>
-      <rect x="440" y="236" width="170" height="16" rx="8" fill="#dcead9" stroke="#a6c4a1" stroke-width="1.2"/>
-    `;
-  } else if(theme === "nobori" || theme === "biei" || theme === "central_hokkaido"){
-    terrainSvg = `
-      <rect width="${W}" height="${H}" fill="#f5f3ea"/>
-      <path d="M 110 155 L 152 95 L 194 155 Z" fill="#e1ded2" stroke="#c3bfb0" stroke-width="1.5"/>
-      <path d="M 162 155 L 195 110 L 228 155 Z" fill="#eae7dd" stroke="#c3bfb0" stroke-width="1.5"/>
-      <path d="M 520 140 L 560 84 L 600 140 Z" fill="#e1ded2" stroke="#c3bfb0" stroke-width="1.5"/>
-      <ellipse cx="565" cy="305" rx="54" ry="20" fill="#d8ebf3" stroke="#9eb9c7" stroke-width="1.5"/>
+      <rect x="330" y="217" width="205" height="18" rx="9" fill="#e2efe0" stroke="#b5d0b1" stroke-width="1.2"/>
     `;
   } else {
-    terrainSvg = `<rect width="${W}" height="${H}" fill="#f5f3ea"/>`;
-  }
-
-  // 한반도 ↔ 홋카이도 비행 경로 미니 인셋 (1일차·4일차 요약용)
-  let flightInsetSvg = "";
-  if(showFlightInset || showReturnInset){
-    const labelA = showFlightInset ? "인천 ICN" : "신치토세 CTS";
-    const labelB = showFlightInset ? "신치토세 CTS" : "인천 ICN";
-    flightInsetSvg = `
-      <g transform="translate(18, 52)">
-        <rect x="0" y="0" width="232" height="68" rx="13" fill="#ffffff" fill-opacity="0.94" stroke="#bfd4e0" stroke-width="1.5"/>
-        <text x="14" y="21" font-size="10.5" font-weight="900" fill="#3b6e8c">✈️ 항공 이동 경로</text>
-        <circle cx="24" cy="46" r="4.5" fill="#3b6e8c"/>
-        <text x="34" y="50" font-size="11" font-weight="800" fill="#1f313d">${labelA}</text>
-        <path d="M 96 46 Q 124 31 150 46" fill="none" stroke="#3b6e8c" stroke-width="2" stroke-dasharray="4 3"/>
-        <circle cx="155" cy="46" r="4.5" fill="#3b6e8c"/>
-        <text x="164" y="50" font-size="11" font-weight="800" fill="#1f313d">${labelB}</text>
-      </g>
+    bgSvg = `
+      <rect width="${W}" height="${H}" fill="#f7f5ed"/>
+      <ellipse cx="575" cy="330" rx="68" ry="22" fill="#e6f1f6" stroke="#b9d0dc" stroke-width="1.5"/>
     `;
   }
 
-  // 핵심 랜드마크 기준점 표시 (작은 회색 마커 + 역/거점명)
+  // 상단 우측 항공편 안내 필 (핀과 절대 겹치지 않게 상단 여백에 배치)
+  const flightPillSvg = flightBadge ? `
+    <g>
+      <rect x="${W - 228}" y="14" width="212" height="26" rx="13" fill="#ffffff" fill-opacity="0.92" stroke="#c5dae5" stroke-width="1.4"/>
+      <text x="${W - 122}" y="31" text-anchor="middle" font-size="11.5" font-weight="800" fill="#3b6e8c">${escapeXml(flightBadge)}</text>
+    </g>
+  ` : "";
+
+  // 산 아이콘 / 메트로 역 아이콘 랜드마크 배지
   const landmarkSvg = (landmarks || []).map(lm => {
     const pos = project(lm.lat, lm.lng);
-    const lx = Math.max(52, Math.min(W - 52, pos.x));
-    const ly = Math.max(66, Math.min(H - 22, pos.y));
+    const lx = Math.max(76, Math.min(W - 76, pos.x));
+    const ly = Math.max(78, Math.min(H - 44, pos.y));
+    const isMtn = lm.kind === "mountain";
+    const iconPart = isMtn
+      ? `<polygon points="0,-9 -9,4 9,4" fill="#8fb3a8" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>
+         <polygon points="0,-9 -3,-4 3,-4" fill="#ffffff" opacity="0.85"/>`
+      : `<rect x="-8" y="-8" width="16" height="13" rx="3.5" fill="#5e8ea8" stroke="#ffffff" stroke-width="1.5"/>
+         <rect x="-4.5" y="-5" width="9" height="5" rx="1" fill="#ffffff"/>
+         <circle cx="-3.5" cy="2" r="1.3" fill="#ffffff"/>
+         <circle cx="3.5" cy="2" r="1.3" fill="#ffffff"/>`;
     return `
-      <g opacity="0.88">
-        <rect x="${(lx - 4).toFixed(1)}" y="${(ly - 4).toFixed(1)}" width="8" height="8" rx="2" fill="#7c96a6" stroke="#ffffff" stroke-width="1.5"/>
-        <text x="${lx.toFixed(1)}" y="${(ly + 16).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#5b7280">${escapeXml(lm.name)}</text>
+      <g transform="translate(${lx.toFixed(1)}, ${ly.toFixed(1)})" opacity="0.94">
+        ${iconPart}
+        <rect x="-44" y="8" width="88" height="16" rx="8" fill="#ffffff" fill-opacity="0.88" stroke="#d4e2ea" stroke-width="1"/>
+        <text x="0" y="19" text-anchor="middle" font-size="9.5" font-weight="800" fill="#3a5261">${escapeXml(lm.name)}</text>
       </g>
     `;
   }).join("");
 
-  // 실제 일정 핀 좌표 계산 (홋카이도 현지 좌표 기준, 없으면 권역 폴백)
+  // 홋카이도 현지 좌표 투영
   const validPts = pts.filter(item => item && item.p);
-  const adjusted = validPts.map(item => {
+  const rawPts = validPts.map(item => {
     const p = item.p;
     const isHokkaido = typeof p.lat === "number" && typeof p.lng === "number" && p.lat > 40;
     const fb = AREA_FALLBACK[p.area] || AREA_FALLBACK["삿포로"];
@@ -1123,79 +1101,76 @@ function buildSchematicSvg(cfg){
     const lng = isHokkaido ? p.lng : fb.lng;
     const pt = project(lat, lng);
     return {
-      x: Math.max(60, Math.min(W - 60, pt.x)),
-      y: Math.max(76, Math.min(H - 34, pt.y)),
+      x: Math.max(66, Math.min(W - 66, pt.x)),
+      y: Math.max(82, Math.min(H - 42, pt.y)),
       num: item.num
     };
   });
 
-  // 겹침 방지 보정
-  for(let iter = 0; iter < 14; iter++){
-    for(let i = 0; i < adjusted.length; i++){
-      for(let j = i + 1; j < adjusted.length; j++){
-        const dx = adjusted[j].x - adjusted[i].x;
-        const dy = adjusted[j].y - adjusted[i].y;
+  // 핀 겹침 방지
+  for(let iter = 0; iter < 16; iter++){
+    for(let i = 0; i < rawPts.length; i++){
+      for(let j = i + 1; j < rawPts.length; j++){
+        const dx = rawPts[j].x - rawPts[i].x;
+        const dy = rawPts[j].y - rawPts[i].y;
         const dist = Math.hypot(dx, dy);
-        const minDist = 36;
+        const minDist = 38;
         if(dist < minDist){
-          const ang = dist < 0.1 ? (j * 0.95) : Math.atan2(dy, dx);
+          const ang = dist < 0.1 ? (j * 1.1) : Math.atan2(dy, dx);
           const push = (minDist - dist) * 0.55;
-          adjusted[i].x -= Math.cos(ang) * push;
-          adjusted[i].y -= Math.sin(ang) * push;
-          adjusted[j].x += Math.cos(ang) * push;
-          adjusted[j].y += Math.sin(ang) * push;
+          rawPts[i].x -= Math.cos(ang) * push;
+          rawPts[i].y -= Math.sin(ang) * push;
+          rawPts[j].x += Math.cos(ang) * push;
+          rawPts[j].y += Math.sin(ang) * push;
         }
       }
     }
-    for(let i = 0; i < adjusted.length; i++){
-      adjusted[i].x = Math.max(60, Math.min(W - 60, adjusted[i].x));
-      adjusted[i].y = Math.max(76, Math.min(H - 34, adjusted[i].y));
+    for(let i = 0; i < rawPts.length; i++){
+      rawPts[i].x = Math.max(66, Math.min(W - 66, rawPts[i].x));
+      rawPts[i].y = Math.max(82, Math.min(H - 42, rawPts[i].y));
     }
   }
 
-  // 부드러운 점선 동선
+  // 꺾은선/동선 연결
   let routesSvg = "";
-  for(let i = 0; i < adjusted.length - 1; i++){
-    const a = adjusted[i], b = adjusted[i + 1];
+  for(let i = 0; i < rawPts.length - 1; i++){
+    const a = rawPts[i], b = rawPts[i + 1];
     const dx = b.x - a.x, dy = b.y - a.y;
     const dist = Math.hypot(dx, dy);
     if(dist < 1) continue;
-    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-    const nx = -dy / dist, ny = dx / dist;
-    const curve = Math.min(14, dist * 0.08) * (i % 2 === 0 ? 1 : -1);
-    const cx = mx + nx * curve, cy = my + ny * curve;
-    const qPath = `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+    const elbowX = (Math.abs(dx) > Math.abs(dy))
+      ? (a.x + dx * 0.68)
+      : (a.x + (i % 2 === 0 ? 18 : -18));
+    const elbowY = (Math.abs(dx) > Math.abs(dy))
+      ? (a.y + (i % 2 === 0 ? -14 : 14))
+      : (a.y + dy * 0.68);
+    const ex = Math.max(54, Math.min(W - 54, elbowX));
+    const ey = Math.max(70, Math.min(H - 36, elbowY));
+    const dStr = `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} L ${ex.toFixed(1)} ${ey.toFixed(1)} L ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
     routesSvg += `
-      <path d="${qPath}" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" stroke-opacity="0.9"/>
-      <path d="${qPath}" fill="none" stroke="#3b6e8c" stroke-width="3.2" stroke-dasharray="7 6" stroke-linecap="round"/>
+      <path d="${dStr}" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round" stroke-opacity="0.92"/>
+      <path d="${dStr}" fill="none" stroke="#3b6e8c" stroke-width="3.2" stroke-dasharray="7 5" stroke-linejoin="round" stroke-linecap="round"/>
     `;
   }
 
-  // 숫자 전용 핀 (장소명 텍스트 라벨 제거)
-  const pinsSvg = adjusted.map(pt => `
+  // 번호 전용 핀 (글자 라벨 없음)
+  const pinsSvg = rawPts.map(pt => `
     <g>
-      <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="15.5" fill="#3b6e8c" stroke="#ffffff" stroke-width="3.4"/>
+      <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="16" fill="#3b6e8c" stroke="#ffffff" stroke-width="3.4"/>
       <text x="${pt.x.toFixed(1)}" y="${(pt.y + 4.5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="900" fill="#ffffff">${pt.num}</text>
     </g>
   `).join("");
 
   return `
-    <svg class="route-svg" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeXml(title)}">
-      ${terrainSvg}
-      ${flightInsetSvg}
+    <svg class="route-svg" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeXml(dayLabel)}">
+      ${bgSvg}
+      <text x="20" y="34" font-size="14" font-weight="900" letter-spacing="2.2" fill="#3b6e8c" opacity="0.78">${escapeXml(dayLabel)}</text>
+      ${flightPillSvg}
       ${landmarkSvg}
-
-      <g>
-        <rect x="16" y="14" width="136" height="24" rx="12" fill="#3b6e8c"/>
-        <text x="84" y="30" text-anchor="middle" font-size="11" font-weight="900" fill="#ffffff">${escapeXml(badge)}</text>
-        <text x="164" y="30" font-size="12" font-weight="800" fill="#1f313d">${escapeXml(title)}</text>
-      </g>
-
       ${routesSvg}
       ${pinsSvg}
-
-      ${adjusted.length === 0 ? `
-        <text x="${W/2}" y="${H/2 + 12}" text-anchor="middle" font-size="14" font-weight="800" fill="#546a78">이 구간에 선택된 일정이 없습니다.</text>
+      ${rawPts.length === 0 ? `
+        <text x="${W/2}" y="${H/2 + 8}" text-anchor="middle" font-size="14" font-weight="800" fill="#546a78">이 구간에 선택된 일정이 없습니다.</text>
       ` : ""}
     </svg>
   `;
