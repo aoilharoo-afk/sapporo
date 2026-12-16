@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#3b6e8c">
 <meta name="description" content="2027년 1월 삿포로·노보리베츠·오타루·비에이 3박 4일 여행 안내">
 <title>SAPPORO TRIP · 01.15–01.18</title>
-<!-- 추후 앱 아이콘 이미지 경로를 직접 교체하세요 -->
 <link rel="apple-touch-icon" sizes="180x180" href="./icon.png">
 <link rel="icon" type="image/png" href="./icon.png">
 <style>
@@ -352,7 +351,6 @@
 
 <script>
 const BASE_PLACES = {
-  // 이동 · 공항
   home_to_icn:   {cat:"이동 · 공항", area:"신치토세공항", name:"집 → 인천공항 출발", jp:"仁川国際空港", time:"05:00~05:30", desc:"집에서 인천공항 이동", lat:37.4602, lng:126.4407, query:"인천국제공항"},
   icn_t2:        {cat:"이동 · 공항", area:"신치토세공항", name:"인천공항 Terminal 2", jp:"仁川国際空港 第2ターミナル", time:"05:00~07:30", desc:"공항 이동 및 출발 준비", lat:37.4692, lng:126.4328, query:"인천국제공항 제2여객터미널"},
   flight_to_cts: {cat:"이동 · 공항", area:"신치토세공항", name:"항공 이동 (ICN T1 → CTS T1)", jp:"新千歳空港 国際線ターミナル", time:"07:40~10:20", desc:"인천 T1 출발 → 신치토세 T1 도착", lat:42.7902, lng:141.6815, query:"新千歳空港 国際線ターミナル"},
@@ -373,19 +371,16 @@ const BASE_PLACES = {
   cts_depart_proc:{cat:"이동 · 공항", area:"신치토세공항", name:"체크인 · 수하물 위탁 · 보안검색 · 출국심사", jp:"新千歳空港 出国審査", time:"09:20~10:50", desc:"탑승 수속 및 출국 심사", lat:42.7902, lng:141.6815, query:"新千歳空港 国際線ターミナル"},
   flight_to_icn: {cat:"이동 · 공항", area:"신치토세공항", name:"귀국 항공 이동 (CTS T1 → ICN T1)", jp:"仁川国際空港 第1ターミナル", time:"11:20~14:35", desc:"신치토세 T1 출발 → 인천 T1 도착", lat:37.4602, lng:126.4407, query:"仁川国際空港 第1ターミナル"},
 
-  // 숙소
   takimoto_bag:  {cat:"숙소", area:"노보리베츠", name:"짐보관 <타키모토칸>", jp:"第一滝本館", time:"14:30~15:00", desc:"노보리베츠 온천 타키모토칸 수하물 보관", lat:42.4956, lng:141.1462, query:"第一滝本館"},
   takimoto_in:   {cat:"숙소", area:"노보리베츠", name:"체크인 <타키모토칸>", jp:"第一滝本館", time:"16:30~17:00", desc:"1일차 숙소 체크인 및 온천 휴식", lat:42.4956, lng:141.1462, query:"第一滝本館"},
   takimoto_out:  {cat:"숙소", area:"노보리베츠", name:"조식 & 체크아웃 <타키모토칸>", jp:"第一滝本館", time:"08:00~09:00", desc:"조식 식사 및 체크아웃", lat:42.4956, lng:141.1462, query:"第一滝本館"},
   forza_in:      {cat:"숙소", area:"삿포로", name:"체크인 <호텔 포르자>", jp:"ホテルフォルツァ札幌駅前", time:"21:00~21:30", desc:"삿포로 숙소 체크인", lat:43.0663, lng:141.3532, query:"ホテルフォルツァ札幌駅前"},
   forza_out:     {cat:"숙소", area:"삿포로", name:"기상 & 조식, 체크아웃 <호텔 포르자>", jp:"ホテルフォルツァ札幌駅前", time:"07:30~08:00", desc:"기상·조식 후 체크아웃", lat:43.0663, lng:141.3532, query:"ホテルフォルツァ札幌駅前"},
 
-  // 맛집
   ramen_dojo:    {cat:"맛집", area:"신치토세공항", name:"점심식사 (라면도장) & 공항 구경", jp:"北海道ラーメン道場", time:"11:30~13:10", desc:"신치토세 공항 라면도장 점심 및 구경", lat:42.7858, lng:141.6882, query:"北海道ラーメン道場 新千歳空港"},
   otaru_lunch:   {cat:"맛집", area:"오타루", name:"점심식사 (오타루)", jp:"小樽 ランチ", time:"12:10~12:40", desc:"오타루 도착 후 점심 식사", lat:43.1965, lng:140.9950, query:"小樽駅 周辺 ランチ"},
   samurai_nishino:{cat:"맛집", area:"삿포로", name:"저녁식사 (Rojiura Curry SAMURAI. 니시노점)", jp:"Rojiura Curry SAMURAI. 西野店", time:"19:30~20:30", desc:"수프카레 저녁 식사", lat:43.0762, lng:141.2814, query:"Rojiura Curry SAMURAI. 西野店"},
 
-  // 관광 · 체험
   jigokudani:    {cat:"관광 · 체험", area:"노보리베츠", name:"지옥계곡 & 오유누마 연못 관광", jp:"登別地獄谷 · 大湯沼", time:"15:00~16:30", desc:"노보리베츠 대표 화산 계곡 및 온천 연못 산책", lat:42.4978, lng:141.1465, query:"登別地獄谷"},
   sakaimachi:    {cat:"관광 · 체험", area:"오타루", name:"사카이마치 거리 · 오르골당 주변 구경", jp:"堺町通り · 小樽オルゴール堂", time:"12:40~15:30", desc:"상점가 산책 및 오르골당 구경", lat:43.1924, lng:141.0074, query:"小樽オルゴール堂 本館"},
   otaru_canal:   {cat:"관광 · 체험", area:"오타루", name:"오타루 운하 및 주변 산책", jp:"小樽運河", time:"15:30~16:00", desc:"운하 산책로 및 포토 스팟", lat:43.1981, lng:141.0002, query:"小樽運河"},
@@ -414,15 +409,15 @@ const DEFAULT_ROUTES = [
   ["forza_out", "forza_to_spr", "spr_to_cts_jr", "cts_to_intl", "cts_depart_proc", "flight_to_icn"]
 ];
 
-const ROUTES_KEY = "sapporo_2027_routes_v1";
-const CUSTOM_KEY = "sapporo_2027_custom_v1";
+const ROUTES_KEY = "sapporo_2027_routes_v2";
+const CUSTOM_KEY = "sapporo_2027_custom_v2";
 
 let customPlaces = loadCustomPlaces();
 let places = {...BASE_PLACES, ...customPlaces};
 let dayRoutes = loadRoutes();
 let currentDay = 0;
 let currentPanel = "home";
-let day2MapMode = "all"; // "all" | "detail"
+let day2MapMode = "all";
 
 function loadCustomPlaces(){
   try{
@@ -446,7 +441,7 @@ function loadRoutes(){
     if(raw){
       const parsed = JSON.parse(raw);
       if(Array.isArray(parsed) && parsed.length === 4){
-        return parsed.map(arr => Array.isArray(arr) ? arr.filter(id => places[id]) : []);
+        return parsed.map(arr => Array.isArray(arr) ? arr.filter(id => Boolean(places[id])) : []);
       }
     }
   }catch(e){}
@@ -460,27 +455,27 @@ function saveRoutes(){
 const $ = s => document.querySelector(s);
 
 function googleTransitUrl(p){
-  const dest = p.query || `${p.name} ${p.jp || ""}`.trim();
+  const dest = (p && (p.query || `${p.name || ""} ${p.jp || ""}`)).trim() || "札幌駅";
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}&travelmode=transit`;
 }
 
 function jpLine(p){
-  return p.jp ? `<span class="jp-sub">${p.jp}</span>` : "";
+  return p && p.jp ? `<span class="jp-sub">${escapeXml(p.jp)}</span>` : "";
 }
 
 function setDay(i){
-  currentDay = (((i % 4) + 4) % 4);
+  currentDay = (((Number(i) || 0) % 4) + 4) % 4;
   if(currentDay !== 1) day2MapMode = "all";
   const meta = dayMeta[currentDay];
-  const r = (dayRoutes[currentDay] || []).filter(id => places[id]);
-  const names = r.map(id => places[id].name);
+  const r = (dayRoutes[currentDay] || []).filter(id => Boolean(places[id]));
+  const names = r.map(id => places[id].name || "일정");
 
   $("#posterDay").textContent = meta.label;
   $("#posterDate").textContent = meta.date;
   $("#posterTitle").textContent = names.length ? `${meta.subtitle}` : `${currentDay+1}일차 일정 없음`;
   $("#posterDesc").textContent = names.length ? names.slice(0, 4).join(" → ") + (names.length > 4 ? ` 외 ${names.length - 4}곳` : "") : "[코스 선택] 탭에서 일정을 선택해 주세요";
   $("#posterChips").innerHTML = names.length
-    ? r.slice(0, 4).map((id, idx) => `<span class="poster-chip">${idx+1}. ${places[id].name}</span>`).join("")
+    ? r.slice(0, 4).map((id, idx) => `<span class="poster-chip">${idx+1}. ${escapeXml(places[id].name)}</span>`).join("")
     : `<span class="poster-chip">일정을 선택해 주세요</span>`;
   $("#dots").innerHTML = dayMeta.map((_, j) => `<span class="dot ${j===currentDay?"active":""}"></span>`).join("");
 
@@ -489,7 +484,7 @@ function setDay(i){
     ? `<h3 style="margin:0 0 8px;font-size:16px">${currentDay+1}일차 · ${meta.subtitle} (${names.length}항목)</h3>
        <p style="margin:0;color:var(--muted);font-size:13px;line-height:1.65">${r.map((id, idx) => {
          const p = places[id];
-         return `<b>${idx+1}.</b> ${p.name}${p.time ? ` <span style="color:var(--green);font-weight:700">(${p.time})</span>` : ""}${p.jp ? ` <span class="jp-inline">${p.jp}</span>` : ""}`;
+         return `<b>${idx+1}.</b> ${escapeXml(p.name)}${p.time ? ` <span style="color:var(--green);font-weight:700">(${escapeXml(p.time)})</span>` : ""}${p.jp ? ` <span class="jp-inline">${escapeXml(p.jp)}</span>` : ""}`;
        }).join("<br>")}</p>
        <div style="display:flex;gap:8px;margin-top:12px">
          <button class="poster-open" onclick="showPanel('schedule')">일정 자세히 보기</button>
@@ -510,11 +505,11 @@ function renderDaySwitch(){
 function renderPicker(){
   const categories = ["이동 · 공항", "숙소", "맛집", "관광 · 체험"];
   $("#pickerContainer").innerHTML = categories.map(cat => {
-    const items = Object.entries(places).filter(([, p]) => p.cat === cat);
+    const items = Object.entries(places).filter(([, p]) => p && p.cat === cat);
     if(!items.length) return "";
     return `
       <div class="cat-card">
-        <div class="cat-head">${cat}<span>1~4일차 체크</span></div>
+        <div class="cat-head">${escapeXml(cat)}<span>1~4일차 체크</span></div>
         <table class="matrix-table">
           <thead>
             <tr>
@@ -534,13 +529,13 @@ function renderPicker(){
               return `
                 <tr>
                   <td>
-                    <div class="place-name">${p.name} <span class="area-tag">${p.area}</span>${customBadge}</div>
+                    <div class="place-name">${escapeXml(p.name)} <span class="area-tag">${escapeXml(p.area)}</span>${customBadge}</div>
                     ${jpLine(p)}
-                    <div class="place-sub">${p.time ? `[${p.time}] ` : ""}${p.desc}</div>
+                    <div class="place-sub">${p.time ? `[${escapeXml(p.time)}] ` : ""}${escapeXml(p.desc)}</div>
                   </td>
                   ${[0,1,2,3].map(dIdx => `
                     <td class="chk-cell">
-                      <label class="chk-wrap" aria-label="${p.name} ${dIdx+1}일차 선택">
+                      <label class="chk-wrap" aria-label="${escapeXml(p.name)} ${dIdx+1}일차 선택">
                         <input type="checkbox" ${checks[dIdx]} onchange="togglePlace(${dIdx}, '${id}', this.checked)">
                       </label>
                     </td>
@@ -556,7 +551,7 @@ function renderPicker(){
 }
 
 function togglePlace(dayIdx, id, checked){
-  const list = dayRoutes[dayIdx];
+  const list = dayRoutes[dayIdx] || (dayRoutes[dayIdx] = []);
   const exists = list.indexOf(id);
   if(checked && exists === -1){
     list.push(id);
@@ -568,7 +563,7 @@ function togglePlace(dayIdx, id, checked){
 }
 
 function movePlace(dayIdx, idx, dir){
-  const list = dayRoutes[dayIdx];
+  const list = dayRoutes[dayIdx] || [];
   const target = idx + dir;
   if(target < 0 || target >= list.length) return;
   [list[idx], list[target]] = [list[target], list[idx]];
@@ -592,7 +587,7 @@ function clearAll(){
 
 function shareSelection(){
   const lines = dayMeta.map((m, dIdx) => {
-    const items = (dayRoutes[dIdx] || []).filter(id => places[id]).map((id, i) => {
+    const items = (dayRoutes[dIdx] || []).filter(id => Boolean(places[id])).map((id, i) => {
       const p = places[id];
       return `  ${i+1}. ${p.name}${p.time ? ` (${p.time})` : ""}`;
     }).join("\n") || "  선택 없음";
@@ -668,7 +663,7 @@ function submitCustomPlace(e){
 
 function renderDay(){
   const meta = dayMeta[currentDay];
-  const list = (dayRoutes[currentDay] || []).filter(id => places[id]);
+  const list = (dayRoutes[currentDay] || []).filter(id => Boolean(places[id]));
 
   let html = `<div class="day-banner">
     <h2>${meta.label} · ${meta.date}</h2>
@@ -690,8 +685,8 @@ function renderDay(){
       <div class="event">
         <div class="event-head">
           <div class="event-title-box">
-            <time>${idx+1}번째 · ${p.time || "일정"} · ${p.area}</time>
-            <h3>${p.name}</h3>
+            <time>${idx+1}번째 · ${escapeXml(p.time || "일정")} · ${escapeXml(p.area)}</time>
+            <h3>${escapeXml(p.name)}</h3>
             ${jpLine(p)}
           </div>
           <div class="order-btns" aria-label="순서 변경">
@@ -699,7 +694,7 @@ function renderDay(){
             <button type="button" class="order-btn" ${dnDisabled} onclick="movePlace(${currentDay}, ${idx}, 1)" title="아래로">▼</button>
           </div>
         </div>
-        <p>${p.desc}</p>
+        <p>${escapeXml(p.desc)}</p>
         <div class="place-actions">
           <a class="mini-btn primary" target="_blank" rel="noopener" href="${googleTransitUrl(p)}">현위치 → 구글맵 대중교통</a>
         </div>
@@ -720,71 +715,78 @@ function renderMapDays(){
 }
 
 function escapeXml(str){
-  return String(str || "").replace(/[<>&'"]/g, c => ({
+  return String(str == null ? "" : str).replace(/[<>&'"]/g, c => ({
     "<":"&lt;", ">":"&gt;", "&":"&amp;", "'":"&apos;", '"':"&quot;"
   }[c]));
 }
 
 /* 일러스트 도식형 지도 SVG 생성 */
 function buildSchematicSvg(points, opts){
-  const {badgeText, subtitleText, regions} = opts;
+  const safeOpts = opts || {};
+  const badgeText = safeOpts.badgeText || "DAY";
+  const subtitleText = safeOpts.subtitleText || "";
+  const regions = Array.isArray(safeOpts.regions) ? safeOpts.regions : [];
+
   const W = 720, H = 400;
-  const padX = 82, padTop = 78, padBot = 52;
+  const padX = 86, padTop = 82, padBot = 54;
 
-  // 홋카이도 현지 좌표(위도 40 이상) 우선 반영, 없으면 전체 좌표 사용
-  const hokkaidoPts = points.filter(p => typeof p.lat === "number" && typeof p.lng === "number" && p.lat > 40);
-  const plotPts = hokkaidoPts.length ? hokkaidoPts : points;
+  const validPts = (Array.isArray(points) ? points : []).filter(p => p && typeof p.name === "string");
+  const hokkaidoPts = validPts.filter(p => typeof p.lat === "number" && typeof p.lng === "number" && !Number.isNaN(p.lat) && !Number.isNaN(p.lng) && p.lat > 40);
+  const plotPts = hokkaidoPts.length ? hokkaidoPts : validPts;
 
-  let coords = [];
+  const coords = [];
   if(plotPts.length === 1){
-    coords = [{x: W * 0.5, y: H * 0.54}];
+    coords.push({x: W * 0.5, y: H * 0.54});
   } else if(plotPts.length > 1){
-    const lats = plotPts.map(p => p.lat);
-    const lngs = plotPts.map(p => p.lng);
+    const lats = plotPts.map(p => typeof p.lat === "number" && !Number.isNaN(p.lat) ? p.lat : 43.0686);
+    const lngs = plotPts.map(p => typeof p.lng === "number" && !Number.isNaN(p.lng) ? p.lng : 141.3508);
     const minLat = Math.min(...lats), maxLat = Math.max(...lats);
     const minLng = Math.min(...lngs), maxLng = Math.max(...lngs);
     const spanLat = Math.max(maxLat - minLat, 0.02);
     const spanLng = Math.max(maxLng - minLng, 0.03);
 
-    coords = plotPts.map((p, idx) => {
-      const nx = (p.lng - minLng) / spanLng;
-      const ny = 1 - (p.lat - minLat) / spanLat;
+    plotPts.forEach((p, idx) => {
+      const latVal = typeof p.lat === "number" && !Number.isNaN(p.lat) ? p.lat : 43.0686;
+      const lngVal = typeof p.lng === "number" && !Number.isNaN(p.lng) ? p.lng : 141.3508;
+      const nx = (lngVal - minLng) / spanLng;
+      const ny = 1 - (latVal - minLat) / spanLat;
       let x = padX + nx * (W - padX * 2);
       let y = padTop + ny * (H - padTop - padBot);
-      for(let k = 0; k < idx; k++){
+
+      for(let k = 0; k < coords.length; k++){
         const dx = x - coords[k].x;
         const dy = y - coords[k].y;
-        if(Math.hypot(dx, dy) < 42){
-          x += (idx % 2 === 0 ? 38 : -38);
-          y += (k % 2 === 0 ? -26 : 26);
+        if(Math.hypot(dx, dy) < 46){
+          x += (idx % 2 === 0 ? 42 : -42);
+          y += (k % 2 === 0 ? -28 : 28);
         }
       }
-      x = Math.max(58, Math.min(W - 58, x));
-      y = Math.max(padTop + 16, Math.min(H - 36, y));
-      return {x, y};
+      x = Math.max(66, Math.min(W - 66, x));
+      y = Math.max(padTop + 18, Math.min(H - 36, y));
+      coords.push({x, y});
     });
   }
 
   const polyline = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
 
-  const regionBadges = (regions || []).slice(0, 4).map((r, idx) => {
+  const regionBadges = regions.slice(0, 4).map((r, idx) => {
     const rx = 18 + idx * 172;
     return `<g transform="translate(${rx}, 46)">
-      <rect x="0" y="0" width="160" height="22" rx="11" fill="#ffffff" fill-opacity="0.9" stroke="#c5d9e4"/>
+      <rect x="0" y="0" width="160" height="22" rx="11" fill="#ffffff" fill-opacity="0.92" stroke="#c5d9e4"/>
       <text x="80" y="15" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3b6e8c">${escapeXml(r)}</text>
     </g>`;
   }).join("");
 
   const pinsHtml = coords.map((c, idx) => {
-    const p = plotPts[idx];
-    const shortLabel = p.name.slice(0, 12);
-    const labelAbove = c.y > 125;
-    const tagY = labelAbove ? c.y - 35 : c.y + 22;
+    const p = plotPts[idx] || {name: "장소"};
+    const shortLabel = String(p.name).slice(0, 12);
+    const labelAbove = c.y > 130;
+    const tagY = labelAbove ? c.y - 36 : c.y + 22;
     return `
       <g>
         <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="15" fill="#3b6e8c" stroke="#ffffff" stroke-width="3"/>
         <text x="${c.x.toFixed(1)}" y="${(c.y + 4.5).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="900" fill="#ffffff">${idx + 1}</text>
-        <rect x="${(c.x - 62).toFixed(1)}" y="${tagY.toFixed(1)}" width="124" height="19" rx="9" fill="#ffffff" fill-opacity="0.94" stroke="#cfe0ea"/>
+        <rect x="${(c.x - 64).toFixed(1)}" y="${tagY.toFixed(1)}" width="128" height="19" rx="9" fill="#ffffff" fill-opacity="0.95" stroke="#cfe0ea"/>
         <text x="${c.x.toFixed(1)}" y="${(tagY + 13).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="800" fill="#1f313d">${escapeXml(shortLabel)}</text>
       </g>
     `;
@@ -823,71 +825,67 @@ function buildSchematicSvg(points, opts){
 }
 
 function renderMap(){
-  try{
-    renderMapDays();
-    const meta = dayMeta[currentDay];
-    const entries = (dayRoutes[currentDay] || [])
-      .map(id => [id, places[id]])
-      .filter(([, p]) => Boolean(p));
+  renderMapDays();
+  const meta = dayMeta[currentDay];
+  const entries = (dayRoutes[currentDay] || [])
+    .map(id => [id, places[id]])
+    .filter(([, p]) => Boolean(p));
 
-    let filteredEntries = entries;
-    let subtitle = meta.subtitle;
-    let regions = [...new Set(entries.map(([, p]) => p.area))];
-    let switchBarHtml = "";
+  let filteredEntries = entries;
+  let subtitle = meta.subtitle;
+  let regions = [...new Set(entries.map(([, p]) => p.area).filter(Boolean))];
+  let switchBarHtml = "";
 
-    if(currentDay === 1){
-      const detailIds = new Set(["spr_to_otaru", "otaru_lunch", "sakaimachi", "otaru_canal", "otaru_to_park", "shiroi_park", "park_to_curry", "samurai_nishino", "miyano_to_spr"]);
-      const otaruAndSapporoFocus = entries.filter(([id, p]) => p.area === "오타루" || detailIds.has(id));
-      if(day2MapMode === "detail" && otaruAndSapporoFocus.length){
-        filteredEntries = otaruAndSapporoFocus;
-        subtitle = "오타루 · 시로이 코이비토 · 니시노 집중 동선";
-        regions = ["오타루", "시로이 코이비토", "니시노"];
-      } else {
-        subtitle = "노보리베츠 → 삿포로 → 오타루 이동 흐름";
-        regions = ["노보리베츠", "삿포로역", "오타루"];
-      }
-
-      switchBarHtml = `
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:#f7fbfd;border-bottom:1px solid var(--line);flex-wrap:wrap">
-          <span style="font-size:12px;font-weight:800;color:var(--muted)">이동일 지도 보기:</span>
-          <div style="display:flex;gap:6px">
-            <button type="button" class="tool-btn ${day2MapMode === "all" ? "primary" : ""}" onclick="setDay2MapMode('all')">전체 이동</button>
-            <button type="button" class="tool-btn ${day2MapMode === "detail" ? "primary" : ""}" onclick="setDay2MapMode('detail')">오타루·시내 상세</button>
-          </div>
-        </div>
-      `;
+  if(currentDay === 1){
+    const detailIds = new Set(["spr_to_otaru", "otaru_lunch", "sakaimachi", "otaru_canal", "otaru_to_park", "shiroi_park", "park_to_curry", "samurai_nishino", "miyano_to_spr"]);
+    const otaruAndSapporoFocus = entries.filter(([id, p]) => p.area === "오타루" || detailIds.has(id));
+    if(day2MapMode === "detail" && otaruAndSapporoFocus.length){
+      filteredEntries = otaruAndSapporoFocus;
+      subtitle = "오타루 · 시로이 코이비토 · 니시노 집중 동선";
+      regions = ["오타루", "시로이 코이비토", "니시노"];
+    } else {
+      subtitle = "노보리베츠 → 삿포로 → 오타루 이동 흐름";
+      regions = ["노보리베츠", "삿포로역", "오타루"];
     }
 
-    const filteredPlaces = filteredEntries.map(([, p]) => p);
-    $("#map").innerHTML = switchBarHtml + buildSchematicSvg(filteredPlaces, {
-      badgeText: meta.label,
-      subtitleText: subtitle,
-      regions
-    });
-
-    if(!filteredPlaces.length){
-      $("#mapList").innerHTML = `<div class="empty-box">표시할 일정이 없습니다. [코스 선택] 탭에서 장소를 선택해 주세요.</div>`;
-      return;
-    }
-
-    $("#mapList").innerHTML = filteredPlaces.map((p, idx) => `
-      <div class="map-place">
-        <div class="map-place-head">
-          <span class="num">${idx + 1}</span>
-          <div class="map-place-info">
-            <b>${escapeXml(p.name)} <span class="area-tag">${escapeXml(p.area)}</span></b>
-            ${jpLine(p)}
-            <small>${p.time ? `[${escapeXml(p.time)}] ` : ""}${escapeXml(p.desc)}</small>
-          </div>
-        </div>
-        <div class="place-actions">
-          <a class="mini-btn primary" target="_blank" rel="noopener" href="${googleTransitUrl(p)}">현위치 → 구글맵 대중교통 길찾기</a>
+    switchBarHtml = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:#f7fbfd;border-bottom:1px solid var(--line);flex-wrap:wrap">
+        <span style="font-size:12px;font-weight:800;color:var(--muted)">이동일 지도 보기:</span>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="tool-btn ${day2MapMode === "all" ? "primary" : ""}" onclick="setDay2MapMode('all')">전체 이동</button>
+          <button type="button" class="tool-btn ${day2MapMode === "detail" ? "primary" : ""}" onclick="setDay2MapMode('detail')">오타루·시내 상세</button>
         </div>
       </div>
-    `).join("");
-  } catch(err){
-    $("#map").innerHTML = `<div class="empty-box" style="border:0;background:transparent">지도 표시 중 문제가 발생했습니다. [코스 선택]에서 '노션 기본값'을 한 번 눌러주세요.</div>`;
+    `;
   }
+
+  const filteredPlaces = filteredEntries.map(([, p]) => p);
+  $("#map").innerHTML = switchBarHtml + buildSchematicSvg(filteredPlaces, {
+    badgeText: meta.label,
+    subtitleText: subtitle,
+    regions
+  });
+
+  if(!filteredPlaces.length){
+    $("#mapList").innerHTML = `<div class="empty-box">표시할 일정이 없습니다. [코스 선택] 탭에서 장소를 선택해 주세요.</div>`;
+    return;
+  }
+
+  $("#mapList").innerHTML = filteredPlaces.map((p, idx) => `
+    <div class="map-place">
+      <div class="map-place-head">
+        <span class="num">${idx + 1}</span>
+        <div class="map-place-info">
+          <b>${escapeXml(p.name)} <span class="area-tag">${escapeXml(p.area)}</span></b>
+          ${jpLine(p)}
+          <small>${p.time ? `[${escapeXml(p.time)}] ` : ""}${escapeXml(p.desc)}</small>
+        </div>
+      </div>
+      <div class="place-actions">
+        <a class="mini-btn primary" target="_blank" rel="noopener" href="${googleTransitUrl(p)}">현위치 → 구글맵 대중교통 길찾기</a>
+      </div>
+    </div>
+  `).join("");
 }
 
 function showPanel(panelId){
