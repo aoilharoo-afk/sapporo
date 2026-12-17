@@ -15,8 +15,20 @@
 .jp-sub{display:block;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.01em;margin-top:2px;line-height:1.3}
 .jp-inline{font-size:11px;font-weight:500;color:var(--muted);margin-left:4px}
 
+/* 노션 동기화 상태 바 */
+.sync-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 12px;margin:10px 0 12px;box-shadow:var(--shadow);flex-wrap:wrap}
+.sync-status{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);font-weight:700;min-width:0}
+.sync-dot{width:8px;height:8px;border-radius:50%;background:#9fb1bc;flex:0 0 auto}
+.sync-dot.ok{background:#2e9e68}
+.sync-dot.loading{background:#e09a2b;animation:pulse 1s infinite}
+.sync-dot.err{background:#d45353}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.sync-actions{display:flex;gap:5px;align-items:center}
+.sync-btn{border:1px solid var(--line);background:var(--pale2);color:var(--green);border-radius:9px;padding:5px 9px;font-size:11.5px;font-weight:800;white-space:nowrap}
+.sync-btn:active{background:var(--pale)}
+
 /* 상단 4개 핵심 이동 카드 (2x2 그리드) */
-.transit-strip{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 18px}
+.transit-strip{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 18px}
 .transit-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;box-shadow:var(--shadow);text-align:left;cursor:pointer;transition:transform .16s ease,border-color .16s ease,background-color .16s ease;-webkit-tap-highlight-color:transparent;min-width:0}
 .transit-card:active{transform:scale(.985);border-color:#b6cedb;background:var(--pale2)}
 .transit-card small{color:var(--muted);font-size:11px;font-weight:700;display:block}
@@ -85,13 +97,14 @@
 .place-name{font-size:13.5px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .area-tag{font-size:10.5px;font-weight:700;color:var(--green);background:var(--pale);padding:2px 6px;border-radius:6px}
 .custom-tag{font-size:10px;font-weight:800;color:#8c5a18;background:#fff2db;padding:2px 6px;border-radius:6px}
+.notion-tag{font-size:10px;font-weight:800;color:#275670;background:#e4f1f8;padding:2px 6px;border-radius:6px}
 .del-btn{border:1px solid #f0cfd0;background:#fff6f6;color:#c94a4a;font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:6px;margin-left:2px}
 .place-sub{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.35;word-break:keep-all}
 .chk-cell{text-align:center}
 .chk-wrap{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;cursor:pointer}
 .chk-wrap input{width:19px;height:19px;accent-color:var(--green);cursor:pointer;margin:0}
 
-/* 동선 지도 (제주 스타일 연한 배경 + DAY 라벨 + 랜드마크 + 꺾은선/동선) */
+/* 동선 지도 */
 #map{display:block;min-height:220px;border-radius:20px;border:1px solid #d9e6ed;overflow:hidden;background:#f3f7f9;box-shadow:var(--shadow)}
 .route-svg{width:100%;height:auto;display:block}
 .map-tools{display:flex;gap:7px;overflow:auto;padding:2px 0 10px}
@@ -118,10 +131,10 @@
 label.kv{cursor:pointer;align-items:center}
 label.kv input[type="checkbox"]{width:16px;height:16px;accent-color:var(--green);vertical-align:middle;margin-right:4px}
 
-/* 장소 추가 모달 */
+/* 모달 */
 .modal-backdrop{position:fixed;inset:0;background:rgba(19,34,44,.52);z-index:60;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}
 .modal-backdrop.open{display:flex}
-.modal-card{background:#fff;width:100%;max-width:420px;border-radius:20px;padding:20px;box-shadow:0 16px 40px rgba(0,0,0,.2);animation:pop .18s ease-out}
+.modal-card{background:#fff;width:100%;max-width:440px;border-radius:20px;padding:20px;box-shadow:0 16px 40px rgba(0,0,0,.2);animation:pop .18s ease-out;max-height:88vh;overflow-y:auto}
 @keyframes pop{from{transform:scale(.95);opacity:0}to{transform:scale(1);opacity:1}}
 .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .modal-head h3{margin:0;font-size:18px;letter-spacing:-.03em}
@@ -130,7 +143,7 @@ label.kv input[type="checkbox"]{width:16px;height:16px;accent-color:var(--green)
 .form-group label{display:block;font-size:12.5px;font-weight:800;color:var(--ink);margin-bottom:5px}
 .form-group input,.form-group select{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:14px;background:#fcfdfe;color:var(--ink)}
 .form-group input:focus,.form-group select:focus{outline:none;border-color:var(--green);background:#fff}
-.form-hint{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.4}
+.form-hint{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.45}
 .modal-actions{display:flex;gap:8px;margin-top:16px}
 .modal-actions button{flex:1;padding:11px;border-radius:12px;font-size:14px;font-weight:800;border:1px solid var(--line);background:#fff;color:var(--muted)}
 .modal-actions button.submit{background:var(--green);border-color:var(--green);color:#fff}
@@ -160,7 +173,19 @@ label.kv input[type="checkbox"]{width:16px;height:16px;accent-color:var(--green)
  <p>노보리베츠 온천 · 오타루 · 시로이 코이비토 · 비에이</p>
 </header>
 
-<!-- 상단 4개 핵심 이동 카드 (클릭 시 추가 안내 하이라이트) -->
+<!-- 노션 ↔ Google Apps Script 자동 동기화 바 -->
+<div class="sync-bar" id="syncBar">
+ <div class="sync-status">
+  <span class="sync-dot" id="syncDot"></span>
+  <span id="syncText">기본 내장 일정 사용 중 (노션 연동 가능)</span>
+ </div>
+ <div class="sync-actions">
+  <button type="button" class="sync-btn" onclick="syncFromNotion(true)">새로고침</button>
+  <button type="button" class="sync-btn" onclick="openNotionModal()">노션 연결</button>
+ </div>
+</div>
+
+<!-- 상단 4개 핵심 이동 카드 -->
 <div class="transit-strip">
  <button type="button" class="transit-card" onclick="focusGuideCard('guideFlightOut')" aria-label="가는 편 항공 안내 보기">
   <small>가는 편 · 01.15 금</small>
@@ -236,7 +261,7 @@ label.kv input[type="checkbox"]{width:16px;height:16px;accent-color:var(--green)
    <p><strong>추후 업데이트 예정</strong><br>라면도장 · 수프카레 니시노점<br>스스키노 저녁 코스 예정</p>
   </div>
  </div>
- <div class="note"><strong>[코스 선택]</strong> 탭에서 일정을 체크하거나 <strong>[+ 장소 직접 추가]</strong>로 새 장소를 넣으면 <strong>[일정]</strong>과 <strong>[지도]</strong>에 바로 반영됩니다. 이동 시에는 <strong>길찾기 · 구글맵 · 복사</strong> 버튼으로 바로 확인해 보세요.</div>
+ <div class="note">상단 <strong>[노션 연결]</strong>에 Google Apps Script 웹앱 URL을 한 번만 등록해 두면, 노션 일정 DB를 수정할 때마다 웹앱을 열거나 <strong>[새로고침]</strong>을 누를 때 자동으로 최신 일정이 반영됩니다.</div>
  <div class="section-head"><h2>선택된 일정 미리보기</h2><p id="todayLabel">DAY 01 · 1월 15일 · 금요일</p></div>
  <div id="todaySummary" class="guide-card"></div>
 </section>
@@ -248,12 +273,12 @@ label.kv input[type="checkbox"]{width:16px;height:16px;accent-color:var(--green)
   <button type="button" class="tool-btn primary" onclick="openAddModal()">+ 장소 직접 추가</button>
   <div style="display:flex;gap:5px;flex-wrap:wrap">
    <button type="button" class="tool-btn accent" onclick="shareSelection()">카톡 공유(복사)</button>
-   <button type="button" class="tool-btn" onclick="resetPreset()">노션 기본값</button>
+   <button type="button" class="tool-btn" onclick="resetPreset()">기본값 복원</button>
    <button type="button" class="tool-btn" onclick="clearAll()">전체 해제</button>
   </div>
  </div>
  <div id="pickerContainer"></div>
- <div class="note">방문 순서를 바꾸고 싶다면 <strong>[일정]</strong> 탭에서 각 장소 오른쪽의 <strong>▲ / ▼</strong> 버튼을 눌러 순서를 조절해 주세요.</div>
+ <div class="note">노션을 연결한 상태라면 노션 DB에서 일차·순서를 수정한 뒤 상단 <strong>[새로고침]</strong>을 누르면 이 화면과 일정·지도에도 즉시 반영됩니다.</div>
 </section>
 
 <!-- 3. 일정 탭 -->
@@ -399,6 +424,35 @@ label.kv input[type="checkbox"]{width:16px;height:16px;accent-color:var(--green)
  </div>
 </div>
 
+<!-- 노션 ↔ Google Apps Script 연동 설정 모달 -->
+<div class="modal-backdrop" id="notionModal" onclick="if(event.target===this)closeNotionModal()">
+ <div class="modal-card">
+  <div class="modal-head">
+   <h3>노션 일정 DB 자동 연동</h3>
+   <button type="button" class="modal-close" onclick="closeNotionModal()" aria-label="닫기">×</button>
+  </div>
+  <form onsubmit="saveNotionGasUrl(event)">
+   <div class="form-group">
+    <label for="inGasUrl">Google Apps Script 웹앱 URL</label>
+    <input id="inGasUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+    <div class="form-hint">
+      배포한 Apps Script의 <code>/exec</code> 주소를 붙여넣으면, 앱을 열 때마다 노션 DB의 <b>일차 · 순서 · 장소명 · 시간 · 권역 · 메모</b>를 자동으로 읽어옵니다.
+    </div>
+   </div>
+   <div class="form-group" style="background:var(--pale2);padding:11px 12px;border-radius:12px;border:1px solid var(--line)">
+    <div style="font-size:12px;font-weight:800;color:var(--green);margin-bottom:4px">💡 가족·동행자 공유 팁</div>
+    <div style="font-size:11.5px;color:var(--muted);line-height:1.45">
+      이 HTML 파일 상단의 <code>DEFAULT_NOTION_GAS_URL</code> 변수에 주소를 넣어 GitHub Pages에 올려두면, 남편분 핸드폰에서도 별도 입력 없이 자동으로 노션과 연동됩니다.
+    </div>
+   </div>
+   <div class="modal-actions">
+    <button type="button" onclick="disconnectNotion()">연결 해제</button>
+    <button type="submit" class="submit">저장 후 동기화</button>
+   </div>
+  </form>
+ </div>
+</div>
+
 <div class="bottom-nav"><div class="bottom-inner">
  <button class="active" data-panel="home" aria-label="홈">
   <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>
@@ -423,8 +477,10 @@ label.kv input[type="checkbox"]{width:16px;height:16px;accent-color:var(--green)
 </div></div>
 
 <script>
+// ★ 배포 후 여기에 Apps Script /exec URL을 직접 넣으면 모든 기기에서 자동 연결됩니다.
+const DEFAULT_NOTION_GAS_URL = "";
+
 const BASE_PLACES = {
-  // 이동 · 공항 (navType: "kr" = 티맵/카카오내비, "jp" = 길찾기/구글맵/복사, "none" = 버튼 없음)
   home_to_icn:    {cat:"이동 · 공항", area:"국내", name:"집 → 인천공항 이동", jp:"仁川国際空港 第1ターミナル", addr:"인천광역시 중구 공항로 272", time:"05:00~05:30", desc:"집에서 인천공항 T1으로 이동", lat:37.4602, lng:126.4407, query:"인천국제공항 제1여객터미널", navType:"kr"},
   icn_t1:         {cat:"이동 · 공항", area:"국내", name:"인천공항 Terminal 1", jp:"仁川国際空港 第1ターミナル", addr:"인천광역시 중구 공항로 272", time:"05:30~07:30", desc:"출국 수속 · 수하물 위탁 · 탑승 대기", lat:37.4602, lng:126.4407, query:"인천국제공항 제1여객터미널", navType:"none"},
   flight_to_cts:  {cat:"이동 · 공항", area:"신치토세공항", name:"항공 이동 (ICN T1 → CTS T1)", jp:"新千歳空港 国際線ターミナル", addr:"北海道千歳市美々", time:"07:40~10:20", desc:"인천 T1 출발 → 신치토세 T1 도착", lat:42.7902, lng:141.6815, query:"新千歳空港 国際線ターミナル", navType:"none"},
@@ -446,19 +502,16 @@ const BASE_PLACES = {
   flight_to_icn:  {cat:"이동 · 공항", area:"신치토세공항", name:"귀국 항공 이동 (CTS T1 → ICN T1)", jp:"仁川国際空港 第1ターミナル", addr:"인천광역시 중구 공항로 272", time:"11:20~14:35", desc:"신치토세 T1 출발 → 인천 T1 도착", lat:37.4602, lng:126.4407, query:"인천국제공항 제1여객터미널", navType:"none"},
   icn_to_home:    {cat:"이동 · 공항", area:"국내", name:"인천공항 도착 → 집 귀가 이동", jp:"仁川国際空港 → 自宅", addr:"출발지: 인천국제공항 제1여객터미널", time:"15:00~", desc:"입국 및 수하물 수령 후 집으로 귀가 이동", sub:"[코스 선택]에서 '우리집'을 직접 추가해 두면 목적지 내비를 바로 실행할 수 있어요", lat:37.4602, lng:126.4407, query:"인천국제공항 제1여객터미널", navType:"kr"},
 
-  // 숙소 (장소 내 활동은 버튼 없음)
   takimoto_bag:   {cat:"숙소", area:"노보리베츠", name:"짐보관 <타키모토칸>", jp:"第一滝本館", addr:"北海道登別市登別温泉町55", time:"14:30~15:00", desc:"노보리베츠 온천 타키모토칸 수하물 보관", lat:42.4956, lng:141.1462, query:"第一滝本館", navType:"none"},
   takimoto_in:    {cat:"숙소", area:"노보리베츠", name:"체크인 <타키모토칸>", jp:"第一滝本館", addr:"北海道登別市登別温泉町55", time:"16:30~17:00", desc:"1일차 숙소 체크인 및 온천 휴식", lat:42.4956, lng:141.1462, query:"第一滝本館", navType:"none"},
   takimoto_out:   {cat:"숙소", area:"노보리베츠", name:"조식 & 체크아웃 <타키모토칸>", jp:"第一滝本館", addr:"北海道登別市登別温泉町55", time:"08:00~09:00", desc:"조식 식사 및 체크아웃", lat:42.4956, lng:141.1462, query:"第一滝本館", navType:"none"},
   forza_in:       {cat:"숙소", area:"삿포로", name:"체크인 <호텔 포르자>", jp:"ホテルフォルツァ札幌駅前", addr:"北海道札幌市中央区北五条西2-9-5", time:"21:00~21:30", desc:"삿포로 숙소 체크인", lat:43.0663, lng:141.3532, query:"ホテルフォルツァ札幌駅前", navType:"none"},
   forza_out:      {cat:"숙소", area:"삿포로", name:"기상 & 조식, 체크아웃 <호텔 포르자>", jp:"ホテルフォルツァ札幌駅前", addr:"北海道札幌市中央区北五条西2-9-5", time:"07:30~08:00", desc:"기상·조식 후 체크아웃", lat:43.0663, lng:141.3532, query:"ホテルフォルツァ札幌駅前", navType:"none"},
 
-  // 맛집
   ramen_dojo:     {cat:"맛집", area:"신치토세공항", name:"점심식사 (라면도장) & 공항 구경", jp:"北海道ラーメン道場", addr:"北海道千歳市美々987-22 国内線3F", time:"11:30~13:10", desc:"신치토세 공항 라면도장 점심 및 구경", lat:42.7858, lng:141.6882, query:"北海道ラーメン道場 新千歳空港", navType:"none"},
   otaru_lunch:    {cat:"맛집", area:"오타루", name:"점심식사 (오타루 · 식당 업데이트 예정)", jp:"小樽 ランチ", addr:"北海道小樽市稲穂2丁目", time:"12:10~12:40", desc:"오타루 도착 후 점심 식사 (추후 식당 확정)", lat:43.1965, lng:140.9950, query:"小樽駅 周辺 ランチ", navType:"jp"},
   samurai_nishino:{cat:"맛집", area:"삿포로", name:"저녁식사 (Rojiura Curry SAMURAI. 니시노점)", jp:"Rojiura Curry SAMURAI. 西野店", addr:"北海道札幌市西区西野3条6丁目5-2", time:"19:30~20:30", desc:"수프카레 저녁 식사", lat:43.0762, lng:141.2814, query:"Rojiura Curry SAMURAI. 西野店", navType:"none"},
 
-  // 관광 · 체험
   jigokudani:     {cat:"관광 · 체험", area:"노보리베츠", name:"지옥계곡 & 오유누마 연못 관광", jp:"登別地獄谷 · 大湯沼", addr:"北海道登別市登別温泉町無番地", time:"15:00~16:30", desc:"노보리베츠 대표 화산 계곡 및 온천 연못 산책", lat:42.4978, lng:141.1465, query:"登別地獄谷", navType:"none"},
   sakaimachi:     {cat:"관광 · 체험", area:"오타루", name:"사카이마치 거리 · 오르골당 주변 구경", jp:"堺町通り · 小樽オルゴール堂", addr:"北海道小樽市住吉町4-1", time:"12:40~15:30", desc:"상점가 산책 및 오르골당 구경", lat:43.1924, lng:141.0074, query:"小樽オルゴール堂 本館", navType:"none"},
   otaru_canal:    {cat:"관광 · 체험", area:"오타루", name:"오타루 운하 및 주변 산책", jp:"小樽運河", addr:"北海道小樽市港町", time:"15:30~16:00", desc:"운하 산책로 및 포토 스팟", lat:43.1981, lng:141.0002, query:"小樽運河", navType:"none"},
@@ -491,16 +544,20 @@ const DEFAULT_ROUTES = [
 
 const ROUTES_KEY = "sapporo_2027_routes_v4";
 const CUSTOM_KEY = "sapporo_2027_custom_v4";
+const NOTION_PLACES_KEY = "sapporo_2027_notion_places_v1";
+const NOTION_ROUTES_KEY = "sapporo_2027_notion_routes_v1";
+const NOTION_URL_KEY = "sapporo_2027_notion_gas_url_v1";
+const NOTION_SYNCED_AT_KEY = "sapporo_2027_notion_synced_at_v1";
 const CHECKLIST_KEY = "sapporo_2027_checklist_v1";
 
-let customPlaces = loadCustomPlaces();
-let places = {...BASE_PLACES, ...customPlaces};
-let dayRoutes = loadRoutes();
+let notionPlaces = loadJson(NOTION_PLACES_KEY, {});
+let customPlaces = loadJson(CUSTOM_KEY, {});
+let places = {...BASE_PLACES, ...notionPlaces, ...customPlaces};
+let dayRoutes = loadInitialRoutes();
 let currentDay = 0;
 let currentPanel = "home";
 let highlightTimer = null;
 
-// 일차별 지도 서브 뷰 상태 (요약 / 확대)
 const mapSubModes = ["summary", "summary", "summary", "summary"];
 const DAY_MAP_MODES = [
   [
@@ -522,37 +579,205 @@ const DAY_MAP_MODES = [
   ]
 ];
 
-function loadCustomPlaces(){
+function loadJson(key, fallback){
   try{
-    const raw = localStorage.getItem(CUSTOM_KEY);
-    if(raw){
-      const obj = JSON.parse(raw);
-      if(obj && typeof obj === "object") return obj;
-    }
-  }catch(e){}
-  return {};
-}
-
-function saveCustomPlaces(){
-  try{ localStorage.setItem(CUSTOM_KEY, JSON.stringify(customPlaces)); }catch(e){}
-  places = {...BASE_PLACES, ...customPlaces};
-}
-
-function loadRoutes(){
-  try{
-    const raw = localStorage.getItem(ROUTES_KEY);
+    const raw = localStorage.getItem(key);
     if(raw){
       const parsed = JSON.parse(raw);
-      if(Array.isArray(parsed) && parsed.length === 4){
-        return parsed.map(arr => Array.isArray(arr) ? arr.filter(id => Boolean(places[id])) : []);
-      }
+      if(parsed && typeof parsed === "object") return parsed;
     }
   }catch(e){}
+  return fallback;
+}
+
+function rebuildPlaces(){
+  places = {...BASE_PLACES, ...notionPlaces, ...customPlaces};
+}
+
+function loadInitialRoutes(){
+  const savedRoutes = loadJson(ROUTES_KEY, null);
+  if(Array.isArray(savedRoutes) && savedRoutes.length === 4){
+    return savedRoutes.map(arr => Array.isArray(arr) ? arr.filter(id => Boolean(places[id])) : []);
+  }
+  const savedNotionRoutes = loadJson(NOTION_ROUTES_KEY, null);
+  if(Array.isArray(savedNotionRoutes) && savedNotionRoutes.length === 4){
+    return savedNotionRoutes.map(arr => Array.isArray(arr) ? arr.filter(id => Boolean(places[id])) : []);
+  }
   return JSON.parse(JSON.stringify(DEFAULT_ROUTES));
 }
 
 function saveRoutes(){
   try{ localStorage.setItem(ROUTES_KEY, JSON.stringify(dayRoutes)); }catch(e){}
+}
+
+function saveCustomPlaces(){
+  try{ localStorage.setItem(CUSTOM_KEY, JSON.stringify(customPlaces)); }catch(e){}
+  rebuildPlaces();
+}
+
+function getNotionGasUrl(){
+  try{
+    const saved = localStorage.getItem(NOTION_URL_KEY);
+    if(saved && saved.trim()) return saved.trim();
+  }catch(e){}
+  return (DEFAULT_NOTION_GAS_URL || "").trim();
+}
+
+function setSyncStatus(state, text){
+  const dot = $("#syncDot");
+  const label = $("#syncText");
+  if(!dot || !label) return;
+  dot.className = "sync-dot" + (state ? " " + state : "");
+  label.textContent = text;
+}
+
+/* 노션 DB 행 배열 -> 앱의 places & dayRoutes 구조로 자동 변환 */
+function normalizeNotionPayload(payload){
+  const rows = Array.isArray(payload) ? payload : (payload && Array.isArray(payload.items) ? payload.items : []);
+  const nextPlaces = {};
+  const buckets = [[], [], [], []];
+
+  rows.forEach((row, idx) => {
+    const name = String(row.name || row["장소명"] || "").trim();
+    if(!name) return;
+
+    const rawDay = String(row.day || row["일차"] || "1").replace(/[^1-4]/g, "");
+    const dayIdx = Math.min(3, Math.max(0, (parseInt(rawDay || "1", 10) || 1) - 1));
+    const order = Number(row.order ?? row["순서"] ?? (idx + 1) * 10);
+    const cat = String(row.cat || row["카테고리"] || "관광 · 체험").trim();
+    const areaRaw = String(row.area || row["권역"] || "삿포로").trim();
+    const area = AREA_FALLBACK[areaRaw] ? areaRaw : (areaRaw.includes("스스키노") ? "스스키노" : areaRaw.includes("노보리") ? "노보리베츠" : areaRaw.includes("오타루") ? "오타루" : areaRaw.includes("비에이") ? "비에이" : areaRaw.includes("공항") || areaRaw.includes("치토세") ? "신치토세공항" : areaRaw.includes("국내") || areaRaw.includes("인천") || areaRaw.includes("집") ? "국내" : "삿포로");
+    const jp = String(row.jp || row["일본어"] || "").trim();
+    const addr = String(row.addr || row["주소"] || "").trim();
+    const time = String(row.time || row["시간"] || "").trim();
+    const desc = String(row.desc || row["메모"] || `${area} 일정`).trim();
+    const sub = String(row.sub || row["유의사항"] || "").trim();
+
+    const fb = AREA_FALLBACK[area] || AREA_FALLBACK["삿포로"];
+    const lat = typeof row.lat === "number" && !isNaN(row.lat) ? row.lat : fb.lat;
+    const lng = typeof row.lng === "number" && !isNaN(row.lng) ? row.lng : fb.lng;
+
+    // 기존 기본 장소와 이름이 같으면 좌표/일본어/버튼 타입을 자연스럽게 계승
+    const matchedBaseEntry = Object.entries(BASE_PLACES).find(([, bp]) => bp.name === name);
+    const id = row.id ? String(row.id) : (matchedBaseEntry ? matchedBaseEntry[0] : `notion_${dayIdx+1}_${idx}_${name.slice(0,12)}`);
+
+    const navTypeRaw = String(row.navType || row["길찾기"] || "").trim().toLowerCase();
+    const navType = (navTypeRaw === "kr" || navTypeRaw === "jp" || navTypeRaw === "none")
+      ? navTypeRaw
+      : (matchedBaseEntry ? matchedBaseEntry[1].navType : (area === "국내" ? "kr" : "jp"));
+
+    nextPlaces[id] = {
+      cat: ["이동 · 공항", "숙소", "맛집", "관광 · 체험"].includes(cat) ? cat : "관광 · 체험",
+      area,
+      name,
+      jp: jp || (matchedBaseEntry ? matchedBaseEntry[1].jp : fb.jp),
+      addr: addr || (matchedBaseEntry ? matchedBaseEntry[1].addr : fb.addr),
+      time: time || (matchedBaseEntry ? matchedBaseEntry[1].time : ""),
+      desc,
+      sub: sub || (matchedBaseEntry ? matchedBaseEntry[1].sub : ""),
+      lat: matchedBaseEntry && !row.lat ? matchedBaseEntry[1].lat : lat,
+      lng: matchedBaseEntry && !row.lng ? matchedBaseEntry[1].lng : lng,
+      query: `${name} ${jp || (matchedBaseEntry ? matchedBaseEntry[1].jp : fb.jp)}`.trim(),
+      navType,
+      isNotion: !matchedBaseEntry
+    };
+
+    buckets[dayIdx].push({id, order});
+  });
+
+  const nextRoutes = buckets.map(list =>
+    list.sort((a, b) => a.order - b.order).map(item => item.id)
+  );
+
+  return {nextPlaces, nextRoutes, totalCount: rows.length};
+}
+
+async function syncFromNotion(isManual){
+  const url = getNotionGasUrl();
+  if(!url){
+    setSyncStatus("", "기본 내장 일정 사용 중 (노션 연동 가능)");
+    if(isManual) openNotionModal();
+    return;
+  }
+
+  setSyncStatus("loading", "노션에서 최신 일정을 불러오는 중...");
+  try{
+    const sep = url.includes("?") ? "&" : "?";
+    const res = await fetch(`${url}${sep}t=${Date.now()}`, {cache: "no-store"});
+    if(!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if(data && data.error) throw new Error(data.error);
+
+    const {nextPlaces, nextRoutes, totalCount} = normalizeNotionPayload(data);
+    if(totalCount === 0){
+      setSyncStatus("err", "노션 DB에 등록된 일정 행이 비어 있습니다");
+      return;
+    }
+
+    notionPlaces = nextPlaces;
+    try{
+      localStorage.setItem(NOTION_PLACES_KEY, JSON.stringify(notionPlaces));
+      localStorage.setItem(NOTION_ROUTES_KEY, JSON.stringify(nextRoutes));
+    }catch(e){}
+
+    rebuildPlaces();
+    dayRoutes = nextRoutes;
+    saveRoutes();
+
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, "0");
+    const mm = String(now.getMinutes()).padStart(2, "0");
+    const stamp = `${hh}:${mm}`;
+    try{ localStorage.setItem(NOTION_SYNCED_AT_KEY, stamp); }catch(e){}
+
+    setSyncStatus("ok", `노션 자동 동기화 완료 (${totalCount}개 항목 · ${stamp})`);
+    renderPicker();
+    setDay(currentDay);
+  }catch(err){
+    console.error("Notion sync failed:", err);
+    setSyncStatus("err", "노션 동기화 실패 · 마지막 저장 일정 표시 중");
+    if(isManual){
+      alert("노션 데이터를 불러오지 못했습니다.\nApps Script 배포 권한(모든 사용자) 및 URL을 확인해 주세요.");
+    }
+  }
+}
+
+function openNotionModal(){
+  $("#inGasUrl").value = getNotionGasUrl();
+  $("#notionModal").classList.add("open");
+}
+
+function closeNotionModal(){
+  $("#notionModal").classList.remove("open");
+}
+
+function saveNotionGasUrl(e){
+  e.preventDefault();
+  const val = $("#inGasUrl").value.trim();
+  try{ localStorage.setItem(NOTION_URL_KEY, val); }catch(e){}
+  closeNotionModal();
+  if(val){
+    syncFromNotion(true);
+  } else {
+    setSyncStatus("", "기본 내장 일정 사용 중 (노션 연동 가능)");
+  }
+}
+
+function disconnectNotion(){
+  try{
+    localStorage.removeItem(NOTION_URL_KEY);
+    localStorage.removeItem(NOTION_PLACES_KEY);
+    localStorage.removeItem(NOTION_ROUTES_KEY);
+    localStorage.removeItem(NOTION_SYNCED_AT_KEY);
+  }catch(e){}
+  notionPlaces = {};
+  rebuildPlaces();
+  dayRoutes = JSON.parse(JSON.stringify(DEFAULT_ROUTES));
+  saveRoutes();
+  closeNotionModal();
+  setSyncStatus("", "노션 연결 해제됨 · 기본 일정 복원");
+  renderPicker();
+  setDay(currentDay);
 }
 
 const $ = s => document.querySelector(s);
@@ -684,13 +909,13 @@ function renderPicker(){
           <tbody>
             ${items.map(([id, p]) => {
               const checks = [0,1,2,3].map(dIdx => (dayRoutes[dIdx] || []).includes(id) ? "checked" : "");
-              const customBadge = p.isCustom
+              const badge = p.isCustom
                 ? `<span class="custom-tag">직접추가</span><button type="button" class="del-btn" onclick="deleteCustomPlace('${id}')">삭제</button>`
-                : "";
+                : (p.isNotion ? `<span class="notion-tag">노션</span>` : "");
               return `
                 <tr>
                   <td>
-                    <div class="place-name">${escapeXml(p.name)} <span class="area-tag">${escapeXml(p.area)}</span>${customBadge}</div>
+                    <div class="place-name">${escapeXml(p.name)} <span class="area-tag">${escapeXml(p.area)}</span>${badge}</div>
                     ${jpLine(p)}
                     <div class="place-sub">${p.time ? `[${escapeXml(p.time)}] ` : ""}${escapeXml(p.desc)}</div>
                   </td>
@@ -733,7 +958,10 @@ function movePlace(dayIdx, idx, dir){
 }
 
 function resetPreset(){
-  dayRoutes = JSON.parse(JSON.stringify(DEFAULT_ROUTES));
+  const notionSaved = loadJson(NOTION_ROUTES_KEY, null);
+  dayRoutes = (Array.isArray(notionSaved) && notionSaved.length === 4)
+    ? JSON.parse(JSON.stringify(notionSaved))
+    : JSON.parse(JSON.stringify(DEFAULT_ROUTES));
   saveRoutes();
   renderPicker();
   setDay(currentDay);
@@ -876,7 +1104,6 @@ function renderMapDays(){
   $("#mapDays").innerHTML = dayMeta.map((d, i) => `<button class="${i===currentDay?"active":""}" onclick="setDay(${i})">${d.short}</button>`).join("");
 }
 
-/* 권역별 포커스 뷰(tight bounding box + 산/메트로 랜드마크 배지 + 연한 DAY 워터마크) */
 function getMapConfig(dayIdx, mode, entries){
   const allPts = entries.map(([id, p], idx) => ({id, p, num: idx + 1}));
 
@@ -1022,7 +1249,6 @@ function buildSchematicSvg(cfg){
     };
   };
 
-  // 제주 스타일의 부드럽고 연한 파스텔 지형 배경
   let bgSvg = "";
   if(theme === "hokkaido_south_air" || theme === "hokkaido_west" || theme === "hokkaido_central"){
     bgSvg = `
@@ -1061,7 +1287,6 @@ function buildSchematicSvg(cfg){
     `;
   }
 
-  // 상단 우측 항공편 안내 필 (핀과 절대 겹치지 않게 상단 여백에 배치)
   const flightPillSvg = flightBadge ? `
     <g>
       <rect x="${W - 228}" y="14" width="212" height="26" rx="13" fill="#ffffff" fill-opacity="0.92" stroke="#c5dae5" stroke-width="1.4"/>
@@ -1069,7 +1294,6 @@ function buildSchematicSvg(cfg){
     </g>
   ` : "";
 
-  // 산 아이콘 / 메트로 역 아이콘 랜드마크 배지
   const landmarkSvg = (landmarks || []).map(lm => {
     const pos = project(lm.lat, lm.lng);
     const lx = Math.max(76, Math.min(W - 76, pos.x));
@@ -1091,7 +1315,6 @@ function buildSchematicSvg(cfg){
     `;
   }).join("");
 
-  // 홋카이도 현지 좌표 투영
   const validPts = pts.filter(item => item && item.p);
   const rawPts = validPts.map(item => {
     const p = item.p;
@@ -1107,7 +1330,6 @@ function buildSchematicSvg(cfg){
     };
   });
 
-  // 핀 겹침 방지
   for(let iter = 0; iter < 16; iter++){
     for(let i = 0; i < rawPts.length; i++){
       for(let j = i + 1; j < rawPts.length; j++){
@@ -1131,7 +1353,6 @@ function buildSchematicSvg(cfg){
     }
   }
 
-  // 꺾은선/동선 연결
   let routesSvg = "";
   for(let i = 0; i < rawPts.length - 1; i++){
     const a = rawPts[i], b = rawPts[i + 1];
@@ -1153,7 +1374,6 @@ function buildSchematicSvg(cfg){
     `;
   }
 
-  // 번호 전용 핀 (글자 라벨 없음)
   const pinsSvg = rawPts.map(pt => `
     <g>
       <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="16" fill="#3b6e8c" stroke="#ffffff" stroke-width="3.4"/>
@@ -1235,7 +1455,6 @@ function showPanel(panelId, skipScroll){
   }
 }
 
-/* 상단 4개 핵심 이동 카드 클릭 시 추가 안내 해당 카드로 점프 및 하이라이트 */
 function focusGuideCard(cardId){
   showPanel("guide", true);
   const el = document.getElementById(cardId);
@@ -1258,7 +1477,6 @@ $("#prev").addEventListener("click", () => setDay(currentDay - 1));
 $("#next").addEventListener("click", () => setDay(currentDay + 1));
 $("#openDay").addEventListener("click", () => showPanel("schedule"));
 
-/* 상단 DAY 1~4 포스터 카드 스와이프 & 클릭 시 일정 탭 이동 */
 let startX = 0, startY = 0, swipeHappened = false;
 const posterEl = $("#poster");
 posterEl.addEventListener("pointerdown", e => {
@@ -1284,7 +1502,6 @@ posterEl.addEventListener("click", e => {
   showPanel("schedule");
 }, true);
 
-/* 체크리스트 상태 저장/복원 */
 function initChecklist(){
   let saved = {};
   try{ saved = JSON.parse(localStorage.getItem(CHECKLIST_KEY) || "{}"); }catch(e){}
@@ -1301,6 +1518,11 @@ function initChecklist(){
 initChecklist();
 renderPicker();
 setDay(0);
+
+// 앱 실행 시 노션 GAS URL이 설정되어 있으면 백그라운드로 자동 동기화
+if(getNotionGasUrl()){
+  syncFromNotion(false);
+}
 </script>
 </body>
 </html>
